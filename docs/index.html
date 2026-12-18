@@ -17,15 +17,15 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Altium ERC SDK Docs</title>
+        <title>Altium Python SDK</title>
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -80,7 +80,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-header__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-header__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Altium ERC SDK Docs
+            Altium Python SDK
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -212,7 +212,7 @@
   
     
   
-  Altium API
+  Design Model
 
       </a>
     </li>
@@ -231,26 +231,7 @@
   
     
   
-  Checks
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="utils.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Utils
+  Custom Validation
 
       </a>
     </li>
@@ -279,13 +260,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-nav__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-nav__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Altium ERC SDK Docs
+    Altium Python SDK
   </label>
   
     <div class="md-nav__source">
@@ -369,10 +350,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-a-custom-erc-script-works" class="md-nav__link">
+  <a href="#create-and-test-a-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How a Custom ERC Script Works
+        Create and test a check
       
     </span>
   </a>
@@ -380,143 +361,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-add-your-first-custom-script" class="md-nav__link">
+  <a href="#check-a-required-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How to Add Your First Custom Script
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#minimal-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Minimal Template
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#understand-the-building-blocks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Understand the Building Blocks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Understand the Building Blocks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#onexecute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        onExecute
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load_project_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_project_data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#validationresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ValidationResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#main-apis-to-learn-first" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Main APIs to Learn First
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Main APIs to Learn First">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#design_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#utilspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        utils.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-practical-development-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A Practical Development Flow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#good-practices-for-customer-scripts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Good Practices for Customer Scripts
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-to-read-next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What to Read Next
+        Check a required parameter
       
     </span>
   </a>
@@ -545,7 +393,7 @@
   <span class="md-ellipsis">
     
   
-    Altium API
+    Design Model
   
 
     
@@ -572,34 +420,7 @@
   <span class="md-ellipsis">
     
   
-    Checks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="utils.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Utils
+    Custom Validation
   
 
     
@@ -639,10 +460,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-a-custom-erc-script-works" class="md-nav__link">
+  <a href="#create-and-test-a-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How a Custom ERC Script Works
+        Create and test a check
       
     </span>
   </a>
@@ -650,143 +471,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-add-your-first-custom-script" class="md-nav__link">
+  <a href="#check-a-required-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How to Add Your First Custom Script
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#minimal-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Minimal Template
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#understand-the-building-blocks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Understand the Building Blocks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Understand the Building Blocks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#onexecute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        onExecute
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load_project_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_project_data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#validationresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ValidationResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#main-apis-to-learn-first" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Main APIs to Learn First
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Main APIs to Learn First">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#design_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#utilspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        utils.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-practical-development-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A Practical Development Flow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#good-practices-for-customer-scripts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Good Practices for Customer Scripts
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-to-read-next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What to Read Next
+        Check a required parameter
       
     </span>
   </a>
@@ -806,6 +494,14 @@
               
               <article class="md-content__inner md-typeset">
                 
+  <label class="sdk-version">SDK version
+    <select aria-label="SDK version" onchange="location.assign(this.value)">
+      
+        <option value="index.html" selected>v1</option>
+      
+    </select>
+  </label>
+  
                   
 
 
@@ -813,209 +509,46 @@
   
 
 
-<h1 id="getting-started-with-custom-erc-checks">Getting Started with Custom ERC Checks</h1>
-<p>Custom ERC Check lets you run your own Python-based Electrical Rule Check logic against project data from Altium 365.</p>
-<p>This page is the starting point for workspace admins who want to:</p>
-<ul>
-<li>understand the execution model of a custom ERC script</li>
-<li>load project data such as components, pins, nets, and parameters</li>
-<li>report rule violations in Altium 365</li>
-<li>build a first working script and then extend it into a real production rule</li>
-</ul>
-<p>For the complete reference, see:</p>
-<ul>
-<li><a href="index.html">Documentation Home</a></li>
-<li><a href="altium_api.html">Altium API</a></li>
-<li><a href="utils.html">Utilities</a></li>
-<li><a href="checks.html">Checks API</a></li>
-</ul>
-<h2 id="how-a-custom-erc-script-works">How a Custom ERC Script Works</h2>
-<p>Each custom ERC script must define an <code>onExecute(context, input_parameters)</code> function.</p>
-<p>At runtime, the platform calls this function and expects it to return a ValidationResult containing any violations found.</p>
-<ol>
-<li>Loads design data for the current project.</li>
-<li>Applies one or more validation rules.</li>
-<li>Adds violations to the result and returns it.</li>
-</ol>
-<h2 id="how-to-add-your-first-custom-script">How to Add Your First Custom Script</h2>
-<p><strong>Note:</strong> Before creating your first script, make sure your organization has a valid license for Custom ERC Checks.</p>
-<p>To add a new custom ERC script in Altium 365:</p>
-<ol>
-<li>Open <code>Admin</code>.</li>
-<li>Go to <code>Customization</code>.</li>
-<li>Select the <code>Electrical Rule Checks</code> tab.</li>
-<li>Click <code>Add</code>.</li>
-<li>Enter a name for the new ERC check.</li>
-<li>In the <code>Assigned</code> column, click <code>Assign</code> and then select <code>Create Script</code>.</li>
-</ol>
+<h1 id="getting-started-with-custom-erc-checks">Getting started with custom ERC checks</h1>
+<p>A custom electrical rule check reads an Altium 365 design and reports violations
+against design objects. See <a href="altium_api.html">Design Model</a> for the available fields
+and <a href="checks.html">Custom Validation</a> for how to report violations.</p>
+<h2 id="create-and-test-a-check">Create and test a check</h2>
+<p>Your organization needs a Custom ERC Checks license. In <strong>Admin &gt; Customization &gt;
+Electrical Rule Checks</strong>, select <strong>Add</strong> and name the check. In the <strong>Assigned</strong>
+column, select <strong>Assign &gt; Create Script</strong>.</p>
 <p><a href="images/screenshot-1.jpg"><img alt="Custom ERC check creation dialog" src="images/screenshot-1.jpg" /></a></p>
-<p>The script editor opens with a default ERC script template. Save the script, then use <code>Test Run</code> to execute it.</p>
-<p>When prompted, enter the target project ID, for example <code>35F834EB-D99C-4833-ABAC-B2217332896F</code>.</p>
+<p>Save the script and select <strong>Test Run</strong>. Enter the ID of the project to check.</p>
 <p><a href="images/screenshot-2.jpg"><img alt="Test Run project prompt" src="images/screenshot-2.jpg" /></a></p>
-<p>While the script is running, use these tabs in the editor to inspect the result:</p>
-<ul>
-<li><code>Console</code>: developer-oriented output for progress tracking and debugging</li>
-<li><code>Response</code>: execution result, including the violations detected for the selected project</li>
-</ul>
-<p><a href="images/screenshot-3.jpg"><img alt="Console and Response tabs in Test Run output" src="images/screenshot-3.jpg" /></a></p>
-<h2 id="minimal-template">Minimal Template</h2>
-<p>Use the following script as a starting point:</p>
-<pre><code class="language-python">from altium import ExecutionContext
-from altium_api import load_project_data, ValidationResult, ProjectData
+<p>Inspect <strong>Console</strong> for script output and <strong>Response</strong> for reported violations.</p>
+<p><a href="images/screenshot-3.jpg"><img alt="Console and Response tabs" src="images/screenshot-3.jpg" /></a></p>
+<h2 id="check-a-required-parameter">Check a required parameter</h2>
+<p>Suppose your design requires a nonblank <code>Voltage</code> parameter on U1. This script
+reports the component when the parameter is absent, null or blank. Change the
+designator to match the component your rule applies to.</p>
+<pre><code class="language-python">from altium_api.v1 import ValidationResult, load_design_data
 
 
-def _sample_erc_check(project_data: ProjectData) -&gt; ValidationResult:
-    &quot;&quot;&quot;Example of check for developing ERC scripts.
-
-    Args:
-        project_data: Access to project data like nets, components, and pins.
-
-    Returns:
-        ValidationResult: Contains the violations identified by the function.
-    &quot;&quot;&quot;
-
-    print(f&quot;Sample template check started: components={len(project_data.components)}&quot;)
-
-    validation_result = ValidationResult()
-
-    if project_data.components:
-        validation_result.add_violation(
-            &quot;Example validation violation (template example)&quot;,
-            project_data.components[0],
-        )
-    else:
-        print(&quot;No components found, so the sample violation was skipped&quot;)
-
-    return validation_result
-
-
-def onExecute(context: ExecutionContext, input_parameters: dict) -&gt; ValidationResult:
-    &quot;&quot;&quot;Template entrypoint to start developing custom scripts.
-
-    Args:
-        context: Connection execution context for Altium 365.
-        input_parameters: Script input parameters used by load_project_data.
-
-    Returns:
-        ValidationResult: Contains the violations recognized by the script.
-    &quot;&quot;&quot;
-
-    print(&quot;Fetching design data&quot;)
-    project_data = load_project_data(context, input_parameters)
-
-    validation_result = _sample_erc_check(project_data)
-
-    return validation_result
-</code></pre>
-<h2 id="understand-the-building-blocks">Understand the Building Blocks</h2>
-<h3 id="onexecute"><code>onExecute</code></h3>
-<p>This is the required entrypoint.</p>
-<ul>
-<li><code>context</code> is provided by the platform and is used when the script loads project data.</li>
-<li><code>input_parameters</code> contains the project information needed to load the design data.</li>
-<li>the function must return <code>ValidationResult</code></li>
-</ul>
-<p>If your script does not expose <code>onExecute</code>, or returns the wrong type, it will not behave as a valid custom ERC check.</p>
-<h3 id="load_project_data"><code>load_project_data</code></h3>
-<p><code>load_project_data(context, input_parameters)</code> is the standard way to fetch project information before running your rule logic.</p>
-<p>It returns a <code>ProjectData</code> object, which gives access to the design model used by your script.</p>
-<h3 id="validationresult"><code>ValidationResult</code></h3>
-<p>Use <code>ValidationResult</code> to accumulate rule violations.</p>
-<p>The typical pattern is:</p>
-<pre><code class="language-python">result = ValidationResult()
-result.add_violation(&quot;Description of the issue&quot;, related_object)
-return result
-</code></pre>
-<p>The related object should be a supported design object such as a component, net or pin.</p>
-<h2 id="main-apis-to-learn-first">Main APIs to Learn First</h2>
-<p>When writing custom ERC checks, the two most important API areas are <code>design_data</code> and <code>utils</code>.</p>
-<h3 id="design_data"><code>design_data</code></h3>
-<p>The <code>design_data</code> module defines the project model your script works with. You will usually access these types through <code>altium_api</code>.</p>
-<p>Start with these concepts:</p>
-<ul>
-<li><code>ProjectData</code>: root object for the loaded design</li>
-<li><code>Component</code>: logical schematic component, with designator, comment, description, parameters, and pins</li>
-<li><code>Net</code>: electrical connection with a name and connected items</li>
-<li><code>Pin</code>: pin-level access, including connected net and owning component</li>
-<li><code>Parameter</code>: name/value parameter attached to a design object</li>
-</ul>
-<p>Typical examples:</p>
-<pre><code class="language-python">for component in project_data.components:
-    print(component.designator, component.comment)
-
-for net in project_data.nets:
-    print(net.name)
-</code></pre>
-<p>Use <a href="altium_api.html">Altium API</a> as the main reference for <code>ProjectData</code> and related design objects.</p>
-<h3 id="utilspy"><code>utils.py</code></h3>
-<p>The <code>utils</code> module contains helper functions and constants that are useful when building rules. These helpers reduce boilerplate and keep checks focused on validation logic instead of string parsing or component classification.</p>
-<p>Examples of what <code>utils</code> can help with:</p>
-<ul>
-<li>classify a component by function</li>
-<li>determine whether a net is power, ground, chassis, or USB</li>
-<li>read and parse parameter values</li>
-<li>infer capacitance or voltage-related values from design metadata</li>
-</ul>
-<p>Example:</p>
-<pre><code class="language-python">from altium_api import utils
-
-
-def find_ground_nets(project_data: ProjectData) -&gt; list[str]:
-    return [net.name for net in project_data.nets if utils.is_ground_net(net)]
-</code></pre>
-<p>Use <a href="utils.html">Utilities</a> when you need reusable helpers before implementing custom parsing or matching logic yourself.</p>
-<h2 id="a-practical-development-flow">A Practical Development Flow</h2>
-<p>The simplest way to build a custom ERC rule is to start small and iterate:</p>
-<ol>
-<li>Copy the minimal template.</li>
-<li>Load the project with <code>load_project_data</code>.</li>
-<li>Pick one narrow rule, for example checking a parameter, net name, or component classification.</li>
-<li>Add violations with a clear message and the design object that caused the issue.</li>
-<li>Expand the script once the first rule produces the expected output.</li>
-</ol>
-<p>Example of a more realistic validation loop:</p>
-<pre><code class="language-python">from altium import ExecutionContext
-from altium_api import load_project_data, ValidationResult, ProjectData, utils
-
-
-def check_missing_voltage(project_data: ProjectData) -&gt; ValidationResult:
+def onExecute(context, input_parameters):
+    project = load_design_data(context, input_parameters)
     result = ValidationResult()
-
-    for component in project_data.components:
-        if utils.classify_component(component) == utils.ComponentClassification.IC:
-            voltage = utils.get_param_value(component, &quot;Voltage&quot;)
-            if not voltage:
-                result.add_violation(
-                    f&quot;Missing Voltage parameter on {component.designator}&quot;,
-                    component,
-                )
-
+    if project.schematic_model is None:
+        return result
+    for component in project.schematic_model.components or ():
+        if component.designator != &quot;U1&quot;:
+            continue
+        has_voltage = any(
+            (parameter.name or &quot;&quot;).casefold() == &quot;voltage&quot;
+            and (parameter.value or &quot;&quot;).strip()
+            for parameter in component.parameters
+        )
+        if not has_voltage:
+            result.add_violation(&quot;U1 requires a Voltage parameter&quot;, component)
     return result
-
-
-def onExecute(context: ExecutionContext, input_parameters: dict) -&gt; ValidationResult:
-    project_data = load_project_data(context, input_parameters)
-    return check_missing_voltage(project_data)
 </code></pre>
-<h2 id="good-practices-for-customer-scripts">Good Practices for Customer Scripts</h2>
-<ul>
-<li>Keep <code>onExecute</code> small and move rule logic into helper functions.</li>
-<li>Start with one rule per function so behavior stays easy to test and review.</li>
-<li>Use <code>print()</code> for quick debugging output in the Console tab while developing.</li>
-<li>Prefer helper functions from <code>utils</code> before adding custom heuristics.</li>
-<li>Attach each violation to the most relevant design object so the result is actionable.</li>
-<li>Return an empty <code>ValidationResult</code> when no violations are found.</li>
-</ul>
-<h2 id="what-to-read-next">What to Read Next</h2>
-<p>Once the template is clear, continue with these pages:</p>
-<ul>
-<li><a href="altium_api.html">Altium API</a>: public API surface, including <code>ProjectData</code>, <code>Component</code>, <code>Net</code>, and <code>load_project_data</code></li>
-<li><a href="utils.html">Utilities</a>: helper functions and constants for common ERC patterns</li>
-<li><a href="checks.html">Checks API</a>: reference for <code>ValidationResult</code></li>
-<li><a href="index.html">Documentation Home</a>: docs landing page</li>
-</ul>
-<p>These references are intended to be used alongside this getting-started guide: start here for the workflow, then use the API pages while implementing real checks.</p>
-<p>🔧</p>
+<p>The runner calls <code>onExecute</code> and converts the returned <code>ValidationResult</code> to the
+response dictionary. Attach the relevant component, pin or net to each violation;
+when nothing matches, return the empty result.</p>
 
 
 
@@ -1029,6 +562,7 @@ def onExecute(context: ExecutionContext, input_parameters: dict) -&gt; Validatio
 
 
                 
+
               </article>
             </div>
           
@@ -1069,7 +603,7 @@ def onExecute(context: ExecutionContext, input_parameters: dict) -&gt; Validatio
     
     
   
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   <script>
@@ -1077,7 +611,7 @@ def onExecute(context: ExecutionContext, input_parameters: dict) -&gt; Validatio
       document.querySelectorAll('.md-header__topic').forEach(function (topic) {
         var span = document.createElement('span');
         span.className = 'md-header-build-date';
-        span.textContent = 'Built: 2026-11-03 11:05 UTC';
+        span.textContent = 'Built: 2026-12-18 13:30 UTC';
         topic.appendChild(span);
       });
     });
