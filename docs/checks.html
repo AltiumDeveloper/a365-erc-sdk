@@ -12,22 +12,20 @@
         <link rel="prev" href="altium_api.html">
       
       
-        <link rel="next" href="utils.html">
-      
       
         
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Checks - Altium ERC SDK Docs</title>
+        <title>Custom Validation - Altium Python SDK</title>
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -68,7 +66,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#custom-validation" class="md-skip">
           Skip to content
         </a>
       
@@ -82,7 +80,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-header__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-header__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -96,13 +94,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Altium ERC SDK Docs
+            Altium Python SDK
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Checks
+              Custom Validation
             
           </span>
         </div>
@@ -212,7 +210,7 @@
   
     
   
-  Altium API
+  Design Model
 
       </a>
     </li>
@@ -233,26 +231,7 @@
   
     
   
-  Checks
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="utils.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Utils
+  Custom Validation
 
       </a>
     </li>
@@ -281,13 +260,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-nav__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-nav__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Altium ERC SDK Docs
+    Altium Python SDK
   </label>
   
     <div class="md-nav__source">
@@ -345,7 +324,7 @@
   <span class="md-ellipsis">
     
   
-    Altium API
+    Design Model
   
 
     
@@ -371,6 +350,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -379,7 +360,7 @@
   <span class="md-ellipsis">
     
   
-    Checks
+    Custom Validation
   
 
     
@@ -397,7 +378,7 @@
   <span class="md-ellipsis">
     
   
-    Checks
+    Custom Validation
   
 
     
@@ -413,23 +394,14 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#validation" class="md-nav__link">
@@ -443,7 +415,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult" class="md-nav__link">
     <span class="md-ellipsis">
       
         ValidationResult
@@ -455,10 +427,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult.__init__" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult.add_violation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        __init__
+        add_violation
       
     </span>
   </a>
@@ -466,10 +438,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult.add_violation" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult.to_result" class="md-nav__link">
     <span class="md-ellipsis">
       
-        add_violation
+        to_result
       
     </span>
   </a>
@@ -485,33 +457,6 @@
   
 </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="utils.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Utils
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -533,23 +478,14 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#validation" class="md-nav__link">
@@ -563,7 +499,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult" class="md-nav__link">
     <span class="md-ellipsis">
       
         ValidationResult
@@ -575,10 +511,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult.__init__" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult.add_violation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        __init__
+        add_violation
       
     </span>
   </a>
@@ -586,10 +522,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ValidationResult.add_violation" class="md-nav__link">
+  <a href="#altium_api.v1.ValidationResult.to_result" class="md-nav__link">
     <span class="md-ellipsis">
       
-        add_violation
+        to_result
       
     </span>
   </a>
@@ -614,6 +550,14 @@
               
               <article class="md-content__inner md-typeset">
                 
+  <label class="sdk-version">SDK version
+    <select aria-label="SDK version" onchange="location.assign(this.value)">
+      
+        <option value="index.html" selected>v1</option>
+      
+    </select>
+  </label>
+  
                   
 
 
@@ -621,19 +565,37 @@
   
 
 
-  <h1>Checks</h1>
+<h1 id="custom-validation">Custom Validation</h1>
+<p>Use <code>ValidationResult</code> from <code>altium_api.v1</code> to report what a rule found and
+which design objects need attention. Create one result per run and return it
+from <code>onExecute</code>, even when the design passes every check.</p>
+<pre><code class="language-python">from altium_api.v1 import ValidationResult, load_design_data
 
-<h2 id="_1"></h2>
-<h2 id="validation"><strong>Validation</strong></h2>
+
+def onExecute(context, input_parameters):
+    project = load_design_data(context, input_parameters)
+    result = ValidationResult()
+    if project.schematic_model is None:
+        return result
+    for component in project.schematic_model.components or ():
+        if not (component.designator or &quot;&quot;).strip():
+            result.add_violation(&quot;Component has no designator&quot;, component)
+    return result
+</code></pre>
+<h2 id="validation">Validation</h2>
 
 
 <div class="doc doc-object doc-class">
 
 
 
-<h2 id="altium_api.ValidationResult" class="doc doc-heading">
+<h2 id="altium_api.v1.ValidationResult" class="doc doc-heading">
             <span class="doc doc-object-name doc-class-name">ValidationResult</span>
 
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
 
 </h2>
 
@@ -641,8 +603,6 @@
     <div class="doc doc-contents first">
 
 
-        <p>Interface for validation result accumulator.</p>
-<p>Used to collect violations during validation checks.</p>
 
 
 
@@ -654,7 +614,7 @@
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -668,17 +628,15 @@
 <div class="doc doc-object doc-function">
 
 
-<h3 id="altium_api.ValidationResult.__init__" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">__init__</span>
+<h3 id="altium_api.v1.ValidationResult.add_violation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_violation</span>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__init__</span><span class="p">()</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add_violation</span><span class="p">(</span><span class="n">violation_reason</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">DesignObject</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
-        <p>Initialize a new ValidationResult.</p>
 
 
     </div>
@@ -688,63 +646,15 @@
 <div class="doc doc-object doc-function">
 
 
-<h3 id="altium_api.ValidationResult.add_violation" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">add_violation</span>
+<h3 id="altium_api.v1.ValidationResult.to_result" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_result</span>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add_violation</span><span class="p">(</span><span class="n">violation_reason</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_result</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
-        <p>Add a violation for a design object.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>violation_reason</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable description of the violation.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>obj</code>
-            </td>
-            <td>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Design object related to the violation.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
 
 
     </div>
@@ -757,7 +667,15 @@
 
     </div>
 
-</div>
+</div><p><code>add_violation(violation_reason, obj)</code> attaches a human-readable reason to a
+v1 component, net, pin, or variant. Pass the object itself, not
+its ID. Unsupported objects raise <code>TypeError</code>.</p>
+<p>A pin violation carries the variant ID and name when the owner is a fitted variation
+or the schematic was loaded with a filter matching one catalog variant. Unfiltered
+schematic rows have no per-row variant field; the SDK does not guess it from a pin ID.</p>
+<p><code>to_result()</code> groups findings by document and reason. It returns a dictionary
+whose <code>violations</code> value is a JSON string; an empty result contains <code>"[]"</code>.
+The runner calls this method when you return a <code>ValidationResult</code>.</p>
 
 
 
@@ -771,6 +689,7 @@
 
 
                 
+
               </article>
             </div>
           
@@ -811,7 +730,7 @@
     
     
   
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   <script>
@@ -819,7 +738,7 @@
       document.querySelectorAll('.md-header__topic').forEach(function (topic) {
         var span = document.createElement('span');
         span.className = 'md-header-build-date';
-        span.textContent = 'Built: 2026-11-03 11:05 UTC';
+        span.textContent = 'Built: 2026-12-18 13:30 UTC';
         topic.appendChild(span);
       });
     });

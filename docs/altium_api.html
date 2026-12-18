@@ -19,15 +19,15 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Altium API - Altium ERC SDK Docs</title>
+        <title>Design Model - Altium Python SDK</title>
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#altium_api" class="md-skip">
+        <a href="#design-model" class="md-skip">
           Skip to content
         </a>
       
@@ -82,7 +82,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-header__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-header__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -96,13 +96,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Altium ERC SDK Docs
+            Altium Python SDK
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Altium API
+              Design Model
             
           </span>
         </div>
@@ -214,7 +214,7 @@
   
     
   
-  Altium API
+  Design Model
 
       </a>
     </li>
@@ -233,26 +233,7 @@
   
     
   
-  Checks
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="utils.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Utils
+  Custom Validation
 
       </a>
     </li>
@@ -281,13 +262,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="Altium ERC SDK Docs" class="md-nav__button md-logo" aria-label="Altium ERC SDK Docs" data-md-component="logo">
+    <a href="index.html" title="Altium Python SDK" class="md-nav__button md-logo" aria-label="Altium Python SDK" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Altium ERC SDK Docs
+    Altium Python SDK
   </label>
   
     <div class="md-nav__source">
@@ -354,7 +335,7 @@
   <span class="md-ellipsis">
     
   
-    Altium API
+    Design Model
   
 
     
@@ -372,7 +353,7 @@
   <span class="md-ellipsis">
     
   
-    Altium API
+    Design Model
   
 
     
@@ -398,10 +379,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#load-design-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        Load design data
       
     </span>
   </a>
@@ -409,33 +390,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-data-loading" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Project Data Loading
+        DesignData
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.ProjectData" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ProjectData
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ProjectData">
+    <nav class="md-nav" aria-label="DesignData">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.components" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.schematic_model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        components
+        schematic_model
       
     </span>
   </a>
@@ -443,10 +413,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.nets" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.schematics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        nets
+        schematics
       
     </span>
   </a>
@@ -454,10 +424,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.variants" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.variants" class="md-nav__link">
     <span class="md-ellipsis">
       
         variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignData.configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignData.version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        version
       
     </span>
   </a>
@@ -470,54 +462,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#altium_api.v1.load_design_data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.load_project_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_project_data
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.get_project_parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_project_parameters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
+        load_design_data
       
     </span>
   </a>
@@ -536,22 +484,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#altium_api.Component" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Component
+        DesignSchematicModel
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Component">
+    <nav class="md-nav" aria-label="DesignSchematicModel">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Component.design_component_id" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel.components" class="md-nav__link">
     <span class="md-ellipsis">
       
-        design_component_id
+        components
       
     </span>
   </a>
@@ -559,98 +507,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Component.library_component_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        library_component_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.description" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        description
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.designator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        designator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.nets" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel.nets" class="md-nav__link">
     <span class="md-ellipsis">
       
         nets
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.pins" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        pins
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.variant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        variant
       
     </span>
   </a>
@@ -663,33 +523,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignComponent
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Parameter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parameter
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Parameter">
+    <nav class="md-nav" aria-label="DesignComponent">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Parameter.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent.design_component_id" class="md-nav__link">
     <span class="md-ellipsis">
       
-        name
+        design_component_id
       
     </span>
   </a>
@@ -697,7 +546,183 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Parameter.value" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent.designator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        designator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.comment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        comment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.type_" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        type_
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        category
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.is_passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_passive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        footprint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.hierarchy_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hierarchy_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.library_component_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        library_component_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.library_component_revision_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        library_component_revision_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.mpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mpn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.pins_definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins_definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.value" class="md-nav__link">
     <span class="md-ellipsis">
       
         value
@@ -713,85 +738,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignComponentParameter
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Pin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Pin">
+    <nav class="md-nav" aria-label="DesignComponentParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.design_pin_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_pin_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.component" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        component
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.description" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        description
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.electrical_type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        electrical_type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.functions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        functions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter.name" class="md-nav__link">
     <span class="md-ellipsis">
       
         name
@@ -802,10 +761,38 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.full_name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter.value" class="md-nav__link">
     <span class="md-ellipsis">
       
-        full_name
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicPin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicPin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.pin_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pin_id
       
     </span>
   </a>
@@ -813,18 +800,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.net" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.number" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.number" class="md-nav__link">
     <span class="md-ellipsis">
       
         number
@@ -835,7 +811,73 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.parameters" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.full_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        full_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.electrical_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        electrical_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.net" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
         parameters
@@ -846,7 +888,62 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.propagation_delay" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.designator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        designator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.is_no_connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_no_connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.propagation_delay" class="md-nav__link">
     <span class="md-ellipsis">
       
         propagation_delay
@@ -862,52 +959,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignPinParameter
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Net" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Net
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Net">
+    <nav class="md-nav" aria-label="DesignPinParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Net.design_net_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_net_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.diff_pair" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        diff_pair
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter.name" class="md-nav__link">
     <span class="md-ellipsis">
       
         name
@@ -918,212 +982,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Net.net_classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net_classes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.net_items" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net_items
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.pins" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        pins
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        rules
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetItem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetItem
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetItem">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.design_net_item_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_net_item_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.kind" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        kind
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.port_name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        port_name
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetRule" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetRule
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetRule">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRule.attributes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        attributes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRule.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetRuleAttribute
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetRuleAttribute">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute.value" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter.value" class="md-nav__link">
     <span class="md-ellipsis">
       
         value
@@ -1139,30 +998,185 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicNet" class="md-nav__link">
     <span class="md-ellipsis">
       
+        DesignSchematicNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicNet">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.net_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net_id
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NetDiffPair
+        name
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="NetDiffPair">
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.diff_pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff_pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.diff_pair_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff_pair_classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.is_power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_power
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.net_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net_classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNetParameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicNetParameter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicNetParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair.negative_net" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicNetParameter.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNetParameter.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignDifferentialPair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignDifferentialPair
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignDifferentialPair">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignDifferentialPair.negative_net" class="md-nav__link">
     <span class="md-ellipsis">
       
         negative_net
@@ -1173,7 +1187,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair.positive_net" class="md-nav__link">
+  <a href="#altium_api.v1.DesignDifferentialPair.positive_net" class="md-nav__link">
     <span class="md-ellipsis">
       
         positive_net
@@ -1189,33 +1203,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignNetRule
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Variant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variant
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Variant">
+    <nav class="md-nav" aria-label="DesignNetRule">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Variant.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule.attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        name
+        attributes
       
     </span>
   </a>
@@ -1223,10 +1226,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Variant.variant_guid" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule.name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variant_guid
+        name
       
     </span>
   </a>
@@ -1239,10 +1242,366 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRuleAttribute" class="md-nav__link">
     <span class="md-ellipsis">
       
+        DesignNetRuleAttribute
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignNetRuleAttribute">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignNetRuleAttribute.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignNetRuleAttribute.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignVariant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignVariant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variant_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variant_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variant_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variant_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignVariation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignVariation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.no_variant_component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no_variant_component
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicDocument
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicDocument">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.document_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.file_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        file_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.parent_documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parent_documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignConfiguration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignConfiguration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignConfiguration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignConfiguration.custom_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custom_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignCustomCheckConfigurationItem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignCustomCheckConfigurationItem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.custom_check_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custom_check_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.error_report_level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        error_report_level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignStringHeuristic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignStringHeuristic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic.confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignBooleanHeuristic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignBooleanHeuristic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic.confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.BooleanHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BooleanHeuristic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.StringHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StringHeuristic
       
     </span>
   </a>
@@ -1271,34 +1630,7 @@
   <span class="md-ellipsis">
     
   
-    Checks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="utils.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Utils
+    Custom Validation
   
 
     
@@ -1338,10 +1670,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#load-design-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        Load design data
       
     </span>
   </a>
@@ -1349,33 +1681,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-data-loading" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Project Data Loading
+        DesignData
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.ProjectData" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ProjectData
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ProjectData">
+    <nav class="md-nav" aria-label="DesignData">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.components" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.schematic_model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        components
+        schematic_model
       
     </span>
   </a>
@@ -1383,10 +1704,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.nets" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.schematics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        nets
+        schematics
       
     </span>
   </a>
@@ -1394,10 +1715,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.ProjectData.variants" class="md-nav__link">
+  <a href="#altium_api.v1.DesignData.variants" class="md-nav__link">
     <span class="md-ellipsis">
       
         variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignData.configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignData.version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        version
       
     </span>
   </a>
@@ -1410,54 +1753,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#altium_api.v1.load_design_data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.load_project_data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_project_data
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.get_project_parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_project_parameters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
+        load_design_data
       
     </span>
   </a>
@@ -1476,22 +1775,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#altium_api.Component" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Component
+        DesignSchematicModel
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Component">
+    <nav class="md-nav" aria-label="DesignSchematicModel">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Component.design_component_id" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel.components" class="md-nav__link">
     <span class="md-ellipsis">
       
-        design_component_id
+        components
       
     </span>
   </a>
@@ -1499,98 +1798,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Component.library_component_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        library_component_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.description" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        description
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.designator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        designator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.nets" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicModel.nets" class="md-nav__link">
     <span class="md-ellipsis">
       
         nets
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.pins" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        pins
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Component.variant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        variant
       
     </span>
   </a>
@@ -1603,33 +1814,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignComponent
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Parameter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parameter
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Parameter">
+    <nav class="md-nav" aria-label="DesignComponent">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Parameter.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent.design_component_id" class="md-nav__link">
     <span class="md-ellipsis">
       
-        name
+        design_component_id
       
     </span>
   </a>
@@ -1637,7 +1837,183 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Parameter.value" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponent.designator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        designator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.comment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        comment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.type_" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        type_
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        category
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.is_passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_passive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        footprint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.hierarchy_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hierarchy_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.library_component_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        library_component_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.library_component_revision_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        library_component_revision_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.mpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mpn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.pins_definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins_definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignComponent.value" class="md-nav__link">
     <span class="md-ellipsis">
       
         value
@@ -1653,85 +2029,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignComponentParameter
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Pin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Pin">
+    <nav class="md-nav" aria-label="DesignComponentParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.design_pin_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_pin_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.component" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        component
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.description" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        description
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.electrical_type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        electrical_type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.functions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        functions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter.name" class="md-nav__link">
     <span class="md-ellipsis">
       
         name
@@ -1742,10 +2052,38 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.full_name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignComponentParameter.value" class="md-nav__link">
     <span class="md-ellipsis">
       
-        full_name
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicPin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicPin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.pin_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pin_id
       
     </span>
   </a>
@@ -1753,18 +2091,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.net" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Pin.number" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.number" class="md-nav__link">
     <span class="md-ellipsis">
       
         number
@@ -1775,7 +2102,73 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.parameters" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.full_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        full_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.electrical_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        electrical_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.net" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
         parameters
@@ -1786,7 +2179,62 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Pin.propagation_delay" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicPin.designator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        designator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.is_no_connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_no_connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicPin.propagation_delay" class="md-nav__link">
     <span class="md-ellipsis">
       
         propagation_delay
@@ -1802,52 +2250,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignPinParameter
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Net" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Net
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Net">
+    <nav class="md-nav" aria-label="DesignPinParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Net.design_net_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_net_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.diff_pair" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        diff_pair
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter.name" class="md-nav__link">
     <span class="md-ellipsis">
       
         name
@@ -1858,212 +2273,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Net.net_classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net_classes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.net_items" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        net_items
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.pins" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        pins
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.Net.rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        rules
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetItem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetItem
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetItem">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.design_net_item_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        design_net_item_id
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.kind" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        kind
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetItem.port_name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        port_name
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetRule" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetRule
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetRule">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRule.attributes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        attributes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRule.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NetRuleAttribute
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="NetRuleAttribute">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute.name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        name
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#altium_api.NetRuleAttribute.value" class="md-nav__link">
+  <a href="#altium_api.v1.DesignPinParameter.value" class="md-nav__link">
     <span class="md-ellipsis">
       
         value
@@ -2079,30 +2289,185 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicNet" class="md-nav__link">
     <span class="md-ellipsis">
       
+        DesignSchematicNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicNet">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.net_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net_id
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NetDiffPair
+        name
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="NetDiffPair">
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.diff_pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff_pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.diff_pair_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff_pair_classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.is_power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_power
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.net_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        net_classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNet.scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNetParameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicNetParameter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicNetParameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair.negative_net" class="md-nav__link">
+  <a href="#altium_api.v1.DesignSchematicNetParameter.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicNetParameter.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignDifferentialPair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignDifferentialPair
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignDifferentialPair">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignDifferentialPair.negative_net" class="md-nav__link">
     <span class="md-ellipsis">
       
         negative_net
@@ -2113,7 +2478,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.NetDiffPair.positive_net" class="md-nav__link">
+  <a href="#altium_api.v1.DesignDifferentialPair.positive_net" class="md-nav__link">
     <span class="md-ellipsis">
       
         positive_net
@@ -2129,33 +2494,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        DesignNetRule
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#altium_api.Variant" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variant
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Variant">
+    <nav class="md-nav" aria-label="DesignNetRule">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#altium_api.Variant.name" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule.attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        name
+        attributes
       
     </span>
   </a>
@@ -2163,10 +2517,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#altium_api.Variant.variant_guid" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRule.name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variant_guid
+        name
       
     </span>
   </a>
@@ -2179,10 +2533,366 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#altium_api.v1.DesignNetRuleAttribute" class="md-nav__link">
     <span class="md-ellipsis">
       
+        DesignNetRuleAttribute
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignNetRuleAttribute">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignNetRuleAttribute.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignNetRuleAttribute.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignVariant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignVariant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variant_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variant_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variant_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variant_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariant.variations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignVariation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignVariation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignVariation.no_variant_component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no_variant_component
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignSchematicDocument
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignSchematicDocument">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.document_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        document_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.file_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        file_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignSchematicDocument.parent_documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parent_documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignConfiguration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignConfiguration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignConfiguration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignConfiguration.custom_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custom_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignCustomCheckConfigurationItem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignCustomCheckConfigurationItem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.custom_check_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custom_check_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.error_report_level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        error_report_level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignCustomCheckConfigurationItem.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignStringHeuristic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignStringHeuristic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic.confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignStringHeuristic.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DesignBooleanHeuristic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DesignBooleanHeuristic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic.confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#altium_api.v1.DesignBooleanHeuristic.value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.BooleanHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BooleanHeuristic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altium_api.v1.StringHeuristic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StringHeuristic
       
     </span>
   </a>
@@ -2202,6 +2912,14 @@
               
               <article class="md-content__inner md-typeset">
                 
+  <label class="sdk-version">SDK version
+    <select aria-label="SDK version" onchange="location.assign(this.value)">
+      
+        <option value="index.html" selected>v1</option>
+      
+    </select>
+  </label>
+  
                   
 
 
@@ -2209,2782 +2927,804 @@
   
 
 
-<h1 id="altium_api">altium_api</h1>
-<p>Public API for Altium design data access.</p>
-<h2 id="_1"></h2>
-<h2 id="project-data-loading"><strong>Project Data Loading</strong></h2>
+<h1 id="design-model">Design Model</h1>
+<p>Use <code>altium_api.v1</code> to load a design and follow its electrical connections.
+For reporting rule violations, see <a href="checks.html">Custom Validation</a>. Model
+classes can be imported from the same namespace or accessed through <code>models</code>:</p>
+<pre><code class="language-python">from altium_api.v1 import DesignData, models
 
-
+assert DesignData is models.DesignData
+</code></pre>
+<h2 id="load-design-data">Load design data</h2>
+<p><code>load_design_data(context, input_parameters)</code> returns a <code>DesignData</code> snapshot.
+Pass <code>design_id</code> (a GUID or workspace GRID) or <code>upload_id</code>. If both are supplied,
+<code>upload_id</code> takes precedence. Use <code>project_revision_id</code> to select a project revision.
+Each key is also accepted in camelCase and PascalCase, such as <code>designId</code> or <code>UploadId</code>.
+<code>project_id</code> is an alias for <code>design_id</code>; a supplied design ID takes precedence.</p>
+<p>The design ID is a lookup input and is not returned on the snapshot. An upload
+can be loaded without a managed project ID.
+<code>project.version</code> is the stored design-data schema version, or <code>None</code> when unavailable.</p>
+<p>Read components and nets from <code>project.schematic_model</code>, and project metadata,
+schematics and variants from the root. Omit both <code>variant_name</code> and <code>variant_id</code>,
+or leave both blank, for the base design. Pass a variant name or ID for a named variant.
+Filtering affects only the schematic model; the variant catalog stays complete.
+Pass selectors as keyword arguments, not as entries in the runner's dictionary:
+<code>load_design_data(context, input_parameters, variant_name="Production")</code>.
+The SDK returns available data even while a newer generation is running. When
+there is no snapshot, the loader distinguishes an in-progress generation from no data.</p>
+<p>The <a href="#classes">model fields</a> below are frozen. Collections are tuples; a required field
+whose type includes <code>None</code> can still have a null value. Use <code>model_dump()</code> or
+<code>model_dump_json()</code> to serialize a model.</p>
+<p>On a loaded project, <code>pin.net</code> is the same <code>DesignSchematicNet</code> instance as the
+matching entry in <code>project.schematic_model.nets</code>. Use <code>pin.net.name</code> for its name.
+<code>pin.component</code> refers to its owning placement when that placement can be resolved.
+Components and pins always have a <code>document</code>. It is the same object
+as the matching entry in <code>project.schematics</code> when available. Parent-document lists
+omit unresolved targets. <code>variation.no_variant_component</code> is the base placement;
+<code>variation.component</code> is the fitted placement, or <code>None</code> for a not-fitted part.
+Both carry their own values, even when they have the same component ID and hierarchy path.
+Pin back-references serialize as keys so a snapshot can be saved without cycles.</p>
+<p><code>schematic_model</code>, <code>schematics</code>, <code>variants</code> and <code>configuration</code> can be <code>None</code>.
+When their owner is present, all <code>parameters</code>, component <code>pins</code>, net <code>pins</code> and
+<code>rules</code>, schematic <code>parent_documents</code>, variant <code>variations</code>, and configuration
+<code>custom_checks</code> are tuples, empty when there are no entries.</p>
+<p>Use <code>component.design_component_id</code>, <code>pin.pin_id</code>, and <code>net.net_id</code> for object IDs.
+<code>component.library_component_id</code> identifies the library item;
+<code>component.library_component_revision_id</code> identifies its specific revision.
+Either can be <code>None</code> when unavailable.
+The component's vault type is <code>component.type_</code>. Its <code>category</code>, <code>group</code>, and <code>is_passive</code>,
+and the net's <code>is_power</code>, each have a <code>value</code> and <code>confidence</code>. A <code>None</code> value means
+unknown; for example, <code>net.is_power.value is False</code> is different from <code>None</code>.
+The model names are <code>DesignStringHeuristic</code> and <code>DesignBooleanHeuristic</code>;
+<code>StringHeuristic</code> and <code>BooleanHeuristic</code> are aliases of the same classes.</p>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.ProjectData" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">ProjectData</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>Complete design data snapshot for a project.</p>
-<p>Exposes only the main design collections: components, nets, and variants.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignData">DesignData</h2>
+<div class="doc doc-contents first">
+<p>Represents the design data extracted from a design project.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.ProjectData.components" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">components</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">components</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Component</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all components in the project.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Component (altium_api.design_data.Component)" href="#altium_api.Component">Component</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Component objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignData.schematic_model">schematic_model <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">schematic_model</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicModel">DesignSchematicModel</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The schematic components and nets for the selected variant. If both selectors are omitted, null, or blank, returns the base design.</p>
+<p>The components and nets in the loaded schematic snapshot.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.ProjectData.nets" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">nets</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">nets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Net</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all nets in the project.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Net (altium_api.design_data.Net)" href="#altium_api.Net">Net</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Net objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignData.schematics">schematics <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">schematics</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicDocument">DesignSchematicDocument</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The schematic documents contained in the design.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.ProjectData.variants" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">variants</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">variants</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Variant</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all variants in the project.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Variant (altium_api.design_data.Variant)" href="#altium_api.Variant">Variant</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Variant objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignData.variants">variants <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">variants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignVariant">DesignVariant</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_2"></h2>
+<p>The project variants defined in the design.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignData.configuration">configuration <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">configuration</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignConfiguration">DesignConfiguration</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The configuration settings for the design.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignData.version">version <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The schema version of the stored design data.</p>
+</div>
+</div>
+</div>
+</div>
 
 
 <div class="doc doc-object doc-function">
 
 
-<h2 id="altium_api.load_project_data" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">load_project_data</span>
+<h2 id="altium_api.v1.load_design_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">load_design_data</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load_project_data</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">ExecutionContext</span><span class="p">,</span> <span class="n">input_parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectData</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load_design_data</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">ExecutionContext</span><span class="p">,</span> <span class="n">input_parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">variant_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">variant_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DesignData</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Load project design data for the current execution.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>context</code>
-            </td>
-            <td>
-                  <code><span title="altium.ExecutionContext">ExecutionContext</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Execution context for the current run.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>input_parameters</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Input parameters provided for the run.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><a class="autorefs autorefs-internal" title="ProjectData (altium_api.design_data.ProjectData)" href="#altium_api.ProjectData">ProjectData</a></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project data with components, nets, and variants.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
 
     </div>
 
-</div><h2 id="_3"></h2>
-
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="altium_api.get_project_parameters" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">get_project_parameters</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_project_parameters</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">ExecutionContext</span><span class="p">,</span> <span class="n">input_parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Parameter</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Load project parameters for the current execution.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>context</code>
-            </td>
-            <td>
-                  <code><span title="altium.ExecutionContext">ExecutionContext</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Execution context for the current run.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>input_parameters</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Input parameters provided for the run.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Parameter (altium_api.design_data.Parameter)" href="#altium_api.Parameter">Parameter</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project parameters.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div><h2 id="_4"></h2>
-<h2 id="classes"><strong>Classes</strong></h2>
-
-
+</div><h2 id="classes">Classes</h2>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.Component" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Component</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A logical schematic component composed of one or more parts.</p>
-<p>Exposes essential component properties: design_component_id, designator, parameters, name, description, pins, and nets.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignSchematicModel">DesignSchematicModel</h2>
+<div class="doc doc-contents first">
+<p>The schematic portion of the design, containing components and nets for the requested variant selection.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.design_component_id" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">design_component_id</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">design_component_id</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the design component identifier.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Design component ID string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicModel.components">components <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">components</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignComponent">DesignComponent</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
 </div>
-
+<p>The components included in this schematic model.</p>
+<p>Components in this snapshot. Each component carries its pins and parameters.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.library_component_id" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">library_component_id</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">library_component_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the library component identifier.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Library component ID string, or None if not available</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicModel.nets">nets <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">nets</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicNet">DesignSchematicNet</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.description" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">description</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the component description from the Description parameter.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Component description string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<p>The electrical nets connecting pins in this schematic model.</p>
+<p>Electrical nets in this snapshot, including their pins and attached design rules.</p>
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.designator" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">designator</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">designator</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the component designator (logical designator).</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Designator string (e.g., "R1", "U5", "C10")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the component name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Component name string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.nets" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">nets</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">nets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Net</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all nets connected to this component.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Net (altium_api.design_data.Net)" href="#altium_api.Net">Net</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Net objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.parameters" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">parameters</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Parameter</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all parameters of the component.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Parameter (altium_api.design_data.Parameter)" href="#altium_api.Parameter">Parameter</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Parameter objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.pins" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">pins</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">pins</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Pin</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all pins of the component.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Pin (altium_api.design_data.Pin)" href="#altium_api.Pin">Pin</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Pin objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.type" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">type</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the component type.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Component type string.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Component.variant" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">variant</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the variant name of the component.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Variant name string, or None if no variant is assigned</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_5"></h2>
-
-
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.Parameter" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Parameter</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A name/value parameter attached to a design object.</p>
-<p>Exposes parameter name and value.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignComponent">DesignComponent</h2>
+<div class="doc doc-contents first">
+<p>Represents a component in the design.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Parameter.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the parameter name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Parameter name string (e.g., "Comment", "Value", "Voltage")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.design_component_id">design_component_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">design_component_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The unique identifier of the component within the design.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Parameter.value" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">value</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the parameter value.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Parameter value string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.designator">designator <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">designator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_6"></h2>
-
-
+<p>The designator of the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.comment">comment <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">comment</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The comment associated with the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.description">description <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The description of the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.type_">type_ <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">type_</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The first user-assigned component type tag retrieved from the vault.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.category">category <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">category</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignStringHeuristic">DesignStringHeuristic</a></span></code></pre>
+</div>
+<p>The component classification resolved by the semantic model at generation time.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.group">group <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">group</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignStringHeuristic">DesignStringHeuristic</a></span></code></pre>
+</div>
+<p>The broader group derived from the component category, such as Audio for Microphone.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.is_passive">is_passive <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">is_passive</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignBooleanHeuristic">DesignBooleanHeuristic</a></span></code></pre>
+</div>
+<p>Whether the component is inferred to be passive, with the same confidence as its category.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.parameters">parameters <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignComponentParameter">DesignComponentParameter</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>Component and part parameters merged case-insensitively, using the first non-empty value with component parameters first.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.pins">pins <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">pins</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicPin">DesignSchematicPin</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The pins from all parts of the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.document">document <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">document</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicDocument">DesignSchematicDocument</a></span></code></pre>
+</div>
+<p>The schematic document that contains this component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.footprint">footprint <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">footprint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The footprint of the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.hierarchy_path">hierarchy_path <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">hierarchy_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The hierarchy path of the component.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.library_component_id">library_component_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">library_component_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The identifier of the library component item.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.library_component_revision_id">library_component_revision_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">library_component_revision_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The identifier of the library component revision.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.mpn">mpn <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">mpn</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The manufacturer part number resolved from parameters or the part catalog.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.pins_definitions">pins_definitions <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">pins_definitions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The pin definitions produced by the semantic library.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponent.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The component value resolved from its parameters.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.Pin" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Pin</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>An electrical pin on a schematic component.</p>
-<p>Exposes essential pin properties: design_pin_id, name, number, and links
-to the owning component and connected net.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignComponentParameter">DesignComponentParameter</h2>
+<div class="doc doc-contents first">
+<p>Represents a parameter associated with a component.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.design_pin_id" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">design_pin_id</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">design_pin_id</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the design pin identifier of the pin.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Design pin ID string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponentParameter.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The name of the parameter.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.component" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">component</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">component</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Component</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the component this pin belongs to.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<a class="autorefs autorefs-internal" title="Component (altium_api.design_data.Component)" href="#altium_api.Component">Component</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>The owning Component, or None if not resolved.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignComponentParameter.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.description" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">description</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">description</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin description.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Pin description string, or None if not provided.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<p>The value of the parameter.</p>
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.electrical_type" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">electrical_type</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">electrical_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin electrical type.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Electrical type string, or None if not provided.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.functions" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">functions</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">functions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin functions.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of function names reported by the design data service.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the functional name of the pin.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Pin name string (e.g., "VCC", "GND", "D+")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.full_name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">full_name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">full_name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the full name of the pin.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Full pin name string, or an empty string if not provided.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.net" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">net</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">net</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Net</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the net this pin is connected to.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<a class="autorefs autorefs-internal" title="Net (altium_api.design_data.Net)" href="#altium_api.Net">Net</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>The connected Net, or None if not resolved.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.number" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">number</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">number</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin number.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Pin number string as shown on the component symbol</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.parameters" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">parameters</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Parameter</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin parameters.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Parameter (altium_api.design_data.Parameter)" href="#altium_api.Parameter">Parameter</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Parameter objects attached to the pin.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Pin.propagation_delay" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">propagation_delay</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">propagation_delay</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the pin propagation delay.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Propagation delay value, or None if not provided.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
-</div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_7"></h2>
-
-
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.Net" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Net</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A schematic net grouping all electrically connected pins.</p>
-<p>Exposes essential net properties: design_net_id, name, parameters, pins, and net_items.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin">DesignSchematicPin</h2>
+<div class="doc doc-contents first">
+<p>Represents a pin on a component or part.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.design_net_id" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">design_net_id</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">design_net_id</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the design net identifier.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Design net ID string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.pin_id">pin_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">pin_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The unique identifier of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.diff_pair" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">diff_pair</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">diff_pair</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">NetDiffPair</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the differential pair metadata, if present.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<a class="autorefs autorefs-internal" title="NetDiffPair (altium_api.design_data.NetDiffPair)" href="#altium_api.NetDiffPair">NetDiffPair</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>NetDiffPair, or None if absent.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.number">number <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">number</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The number of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the net name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Net name string (e.g., "GND", "VCC3V3")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The name of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.net_classes" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">net_classes</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">net_classes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the net classes associated with this net.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of net class names.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.full_name">full_name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">full_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The full name of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.net_items" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">net_items</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">net_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NetItem</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all net items (ports, labels) belonging to this net.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="NetItem (altium_api.design_data.NetItem)" href="#altium_api.NetItem">NetItem</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of NetItem objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.description">description <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The description of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.parameters" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">parameters</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Parameter</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all parameters of the net.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Parameter (altium_api.design_data.Parameter)" href="#altium_api.Parameter">Parameter</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Parameter objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.electrical_type">electrical_type <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">electrical_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The electrical type of the pin.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.pins" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">pins</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">pins</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Pin</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get all pins connected to this net.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Pin (altium_api.design_data.Pin)" href="#altium_api.Pin">Pin</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of Pin objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.component">component <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">component</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignComponent">DesignComponent</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The component that owns this pin in this schematic model, or null when unresolved.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Net.rules" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">rules</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">rules</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NetRule</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the rules attached to this net.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="NetRule (altium_api.design_data.NetRule)" href="#altium_api.NetRule">NetRule</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of NetRule objects.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.net">net <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">net</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicNet">DesignSchematicNet</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_8"></h2>
-
-
+<p>The connected net in this schematic model, or null when unresolved.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.parameters">parameters <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignPinParameter">DesignPinParameter</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The parameters associated with this pin.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.designator">designator <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">designator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The owning component's physical designator, falling back to its logical designator.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.direction">direction <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The semantic direction derived from the pin's electrical type.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.document">document <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">document</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicDocument">DesignSchematicDocument</a></span></code></pre>
+</div>
+<p>The schematic document that contains this pin.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.functions">functions <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">functions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The electrical type of the pin.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.is_no_connect">is_no_connect <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">is_no_connect</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>Whether the pin is explicitly unconnected, or null when the source does not provide this information.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicPin.propagation_delay">propagation_delay <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">propagation_delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The propagation delay of the pin.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.NetItem" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">NetItem</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A named port or net label belonging to a net.</p>
-<p>Exposes essential net item properties: design_net_item_id, kind, and port_name.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignPinParameter">DesignPinParameter</h2>
+<div class="doc doc-contents first">
+<p>Represents a parameter associated with a pin.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetItem.design_net_item_id" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">design_net_item_id</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">design_net_item_id</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the design net item identifier.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Design net item ID string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignPinParameter.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The name of the parameter.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetItem.kind" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">kind</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the kind of net item.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Kind string (e.g., "Port", "NetLabel", "PowerSymbol")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignPinParameter.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetItem.port_name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">port_name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">port_name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the port name of the net item.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Port name string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<p>The value of the parameter.</p>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_9"></h2>
-
-
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.NetRule" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">NetRule</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A rule attached to a net.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet">DesignSchematicNet</h2>
+<div class="doc doc-contents first">
+<p>Represents a net (electrical connection) in the design.</p>
+<p>Use <code>pins</code> to inspect electrical connections and <code>rules</code> for attached design rules.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetRule.attributes" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">attributes</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">attributes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NetRuleAttribute</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get rule attributes.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="NetRuleAttribute (altium_api.design_data.NetRuleAttribute)" href="#altium_api.NetRuleAttribute">NetRuleAttribute</a>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of NetRuleAttribute objects</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.net_id">net_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">net_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The generation-local identifier of this base-design net.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetRule.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the rule name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Rule name string.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_10"></h2>
-
-
+<p>The name of the net.</p>
+<p>Examples: <code>GND</code>, <code>VCC3V3</code>.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.pins">pins <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">pins</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicPin">DesignSchematicPin</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The pins connected to the net.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.parameters">parameters <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicNetParameter">DesignSchematicNetParameter</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The parameters associated with the net.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.rules">rules <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">rules</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignNetRule">DesignNetRule</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The rules associated with the net.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.diff_pair">diff_pair <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">diff_pair</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignDifferentialPair">DesignDifferentialPair</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>Indicates whether the net is part of a differential pair.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.diff_pair_classes">diff_pair_classes <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">diff_pair_classes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The differential-pair classes resolved by the semantic library.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.is_power">is_power <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">is_power</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignBooleanHeuristic">DesignBooleanHeuristic</a></span></code></pre>
+</div>
+<p>Whether the net is inferred to be a power net.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.net_classes">net_classes <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">net_classes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The class of the net.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNet.scope">scope <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The scope of the net: local to a sheet, at a sheet interface, or global. Null when unavailable.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.NetRuleAttribute" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">NetRuleAttribute</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A single name/value attribute attached to a net rule.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignSchematicNetParameter">DesignSchematicNetParameter</h2>
+<div class="doc doc-contents first">
+<p>Represents a parameter associated with a net.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetRuleAttribute.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the attribute name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Attribute name string.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNetParameter.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
-
+<p>The name of the parameter.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetRuleAttribute.value" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">value</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the attribute value.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Attribute value string.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicNetParameter.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_11"></h2>
-
-
+<p>The value of the parameter.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.NetDiffPair" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">NetDiffPair</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>Differential pair metadata attached to a net.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignDifferentialPair">DesignDifferentialPair</h2>
+<div class="doc doc-contents first">
+<p>Represents a differential pair and its associated positive and negative nets.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetDiffPair.negative_net" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">negative_net</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">negative_net</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the negative net name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Net name used as the negative side of the differential pair.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignDifferentialPair.negative_net">negative_net <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">negative_net</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicNet">DesignSchematicNet</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
+<p>The negative net of the pair in this schematic model.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.NetDiffPair.positive_net" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">positive_net</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">positive_net</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the positive net name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Net name used as the positive side of the differential pair.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignDifferentialPair.positive_net">positive_net <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">positive_net</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignSchematicNet">DesignSchematicNet</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
 </div>
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div><h2 id="_12"></h2>
-
-
+<p>The positive net of the pair in this schematic model.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="doc doc-object doc-class">
-
-
-
-<h2 id="altium_api.Variant" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Variant</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents first">
-
-
-        <p>A Design variant defined in the project.</p>
-<p>Exposes variant name and GUID.</p>
-
-
-
-
-
-
-
-
-
-
-
-  <div class="doc doc-children">
-
-
-
-
-
-
-
+<h2 class="doc doc-heading" id="altium_api.v1.DesignNetRule">DesignNetRule</h2>
+<div class="doc doc-contents first">
+<p>Represents a rule associated with a net.</p>
+<div class="doc doc-children">
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Variant.name" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">name</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the variant name.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Variant name string (e.g., "Production", "Prototype")</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignNetRule.attributes">attributes <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">attributes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignNetRuleAttribute">DesignNetRuleAttribute</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
 </div>
-
+<p>The collection of attributes associated with the rule.</p>
+</div>
 <div class="doc doc-object doc-attribute">
-
-
-
-<h3 id="altium_api.Variant.variant_guid" class="doc doc-heading">
-            <span class="doc doc-object-name doc-attribute-name">variant_guid</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-property"><code>property</code></small>
-  </span>
-
-</h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">variant_guid</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Get the variant GUID.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Variant GUID string</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-    </div>
-
+<h3 class="doc doc-heading" id="altium_api.v1.DesignNetRule.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
 </div>
+<p>The name of the net rule.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignNetRuleAttribute">DesignNetRuleAttribute</h2>
+<div class="doc doc-contents first">
+<p>Represents an attribute associated with a rule.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignNetRuleAttribute.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The name of the attribute.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignNetRuleAttribute.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The value of the attribute.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignVariant">DesignVariant</h2>
+<div class="doc doc-contents first">
+<p>Represents a project variant in the design.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariant.variant_id">variant_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">variant_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The unique identifier of the variant.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariant.variant_name">variant_name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">variant_name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The name of the variant.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariant.variations">variations <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">variations</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignVariation">DesignVariation</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The variations defined within this variant.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignVariation">DesignVariation</h2>
+<div class="doc doc-contents first">
+<p>Represents a variation applied to a component within a project variant.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariation.component">component <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">component</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignComponent">DesignComponent</a></span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The component fitted at this placement in the variant, or null when not fitted.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariation.kind">kind <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The kind of variation. Known values: NONE, NOT_FITTED, ALTERNATE. New values may be added; clients must tolerate unknown values.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignVariation.no_variant_component">no_variant_component <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">no_variant_component</span><span class="p">:</span> <span class="n"><a href="#altium_api.v1.DesignComponent">DesignComponent</a></span></code></pre>
+</div>
+<p>The component at this placement in the base design, before applying variations.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignSchematicDocument">DesignSchematicDocument</h2>
+<div class="doc doc-contents first">
+<p>Represents a schematic document in the design.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicDocument.document_id">document_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">document_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The identifier of the schematic document.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicDocument.file_name">file_name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The file name of the schematic document.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignSchematicDocument.parent_documents">parent_documents <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">parent_documents</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignSchematicDocument">DesignSchematicDocument</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The logical parent documents found in this design, in source order.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignConfiguration">DesignConfiguration</h2>
+<div class="doc doc-contents first">
+<p>Represents the configuration settings for a design.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignConfiguration.custom_checks">custom_checks <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">custom_checks</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="#altium_api.v1.DesignCustomCheckConfigurationItem">DesignCustomCheckConfigurationItem</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code></pre>
+</div>
+<p>The custom check configurations defined for the design.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignCustomCheckConfigurationItem">DesignCustomCheckConfigurationItem</h2>
+<div class="doc doc-contents first">
+<p>Represents a custom check configuration item in the design.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignCustomCheckConfigurationItem.custom_check_id">custom_check_id <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">custom_check_id</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The identifier of the custom check.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignCustomCheckConfigurationItem.error_report_level">error_report_level <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">error_report_level</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The error level at which violations of this check are reported. Known values: NO_REPORT, WARNING, ERROR, FATAL. New values may be added; clients must tolerate unknown values.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignCustomCheckConfigurationItem.name">name <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>The name of the custom check.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignStringHeuristic">DesignStringHeuristic</h2>
+<div class="doc doc-contents first">
+<p>A value inferred from schematic data, together with the confidence in that inference.</p>
+<p>A text classification inferred by the service, such as a component category or group.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignStringHeuristic.confidence">confidence <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">confidence</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values.</p>
+<p>The confidence label the service assigned to this inference.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignStringHeuristic.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The inferred value, or null when it could not be determined.</p>
+<p>The classification label assigned to the design object.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="doc doc-object doc-class">
+<h2 class="doc doc-heading" id="altium_api.v1.DesignBooleanHeuristic">DesignBooleanHeuristic</h2>
+<div class="doc doc-contents first">
+<p>A value inferred from schematic data, together with the confidence in that inference.</p>
+<p>A Boolean inferred by the service, such as whether a net carries power.</p>
+<div class="doc doc-children">
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignBooleanHeuristic.confidence">confidence <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">confidence</span><span class="p">:</span> <span class="nb">str</span></code></pre>
+</div>
+<p>Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values.</p>
+<p>The confidence label the service assigned to this inference.</p>
+</div>
+<div class="doc doc-object doc-attribute">
+<h3 class="doc doc-heading" id="altium_api.v1.DesignBooleanHeuristic.value">value <small class="doc-label"><code>field</code></small></h3>
+<div class="doc-signature highlight">
+<pre><code><span class="n">value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span></code></pre>
+</div>
+<p>The inferred value, or null when it could not be determined.</p>
+<p>False is a known result; None means the value could not be determined.</p>
+</div>
+</div>
+</div>
+</div>
+<h2 id="altium_api.v1.BooleanHeuristic">BooleanHeuristic</h2>
+<p>Compatibility alias of <a href="#altium_api.v1.DesignBooleanHeuristic"><code>DesignBooleanHeuristic</code></a>.</p>
+<ul>
+<li><span id="altium_api.v1.BooleanHeuristic.confidence"></span><a href="#altium_api.v1.DesignBooleanHeuristic.confidence"><code>confidence</code></a></li>
+<li><span id="altium_api.v1.BooleanHeuristic.value"></span><a href="#altium_api.v1.DesignBooleanHeuristic.value"><code>value</code></a></li>
+</ul>
+<h2 id="altium_api.v1.StringHeuristic">StringHeuristic</h2>
+<p>Compatibility alias of <a href="#altium_api.v1.DesignStringHeuristic"><code>DesignStringHeuristic</code></a>.</p>
+<ul>
+<li><span id="altium_api.v1.StringHeuristic.confidence"></span><a href="#altium_api.v1.DesignStringHeuristic.confidence"><code>confidence</code></a></li>
+<li><span id="altium_api.v1.StringHeuristic.value"></span><a href="#altium_api.v1.DesignStringHeuristic.value"><code>value</code></a></li>
+</ul>
 
 
 
 
 
 
-  </div>
 
-    </div>
-
-</div><h2 id="_13"></h2>
-
-
-
-
-
-
+  
+  
 
 
 
@@ -4992,6 +3732,7 @@ to the owning component and connected net.</p>
 
 
                 
+
               </article>
             </div>
           
@@ -5032,7 +3773,7 @@ to the owning component and connected net.</p>
     
     
   
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   <script>
@@ -5040,7 +3781,7 @@ to the owning component and connected net.</p>
       document.querySelectorAll('.md-header__topic').forEach(function (topic) {
         var span = document.createElement('span');
         span.className = 'md-header-build-date';
-        span.textContent = 'Built: 2026-11-03 11:05 UTC';
+        span.textContent = 'Built: 2026-12-18 13:30 UTC';
         topic.appendChild(span);
       });
     });

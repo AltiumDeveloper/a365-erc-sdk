@@ -39,3 +39,26 @@ h3.doc.doc-heading {
   display: flex;
   align-items: center;
 }
+
+.sdk-version {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45rem;
+  font-size: .7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.sdk-version select {
+  appearance: auto;
+  padding: .15rem .35rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .15rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+}
+
+.doc-attribute .doc-label {
+  font-weight: normal;
+  color: var(--md-default-fg-color--light);
+}
