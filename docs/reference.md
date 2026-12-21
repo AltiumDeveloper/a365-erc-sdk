@@ -8,12 +8,6 @@ Everything below is importable from `altium_api.v1`. Model classes are also avai
 | --- | --- |
 | [`load_design_data`](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) | Loads the design or upload named in the runner inputs and returns its design data snapshot. |
 
-## Classes
-
-| Name | Description |
-| --- | --- |
-| [`ValidationResult`](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md) | Collects the violations a check finds and converts them to the runner response. |
-
 ## Models
 
 | Name | Description |
@@ -36,3 +30,9 @@ Everything below is importable from `altium_api.v1`. Model classes are also avai
 | [`DesignCustomCheckConfigurationItem`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md) | Represents a custom check configuration item in the design. |
 | [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
 | [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
+
+## Classes
+
+| Name | Description |
+| --- | --- |
+| [`ValidationResult`](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md) | Collects the violations a check finds and converts them to the runner response. |
