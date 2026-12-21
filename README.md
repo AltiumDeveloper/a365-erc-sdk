@@ -31,9 +31,10 @@ def onExecute(context, input_parameters):
 
 ## Documentation
 
-- [Getting Started](https://docs.developer.altium.com/a365-erc-sdk/index.html): create a check and test it on a project
-- [Design Model](https://docs.developer.altium.com/a365-erc-sdk/altium_api.html): load design data and the model reference
-- [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.html): report violations
+- [Getting Started](https://docs.developer.altium.com/a365-erc-sdk/): create a check and test it on a project
+- [Design Model](https://docs.developer.altium.com/a365-erc-sdk/altium_api/): load design data and follow its connections
+- [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks/): report violations
+- [Reference](https://docs.developer.altium.com/a365-erc-sdk/reference/): every function, class and model of `altium_api.v1`
 
 ## License
 
