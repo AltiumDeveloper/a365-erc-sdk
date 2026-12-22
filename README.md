@@ -1,48 +1,41 @@
 # Altium ERC SDK
 
-A Python-based Software Development Kit for creating custom **Electrical Rule Checks (ERC)** in Altium 365.
+Documentation for the Python SDK used to write custom **Electrical Rule Checks (ERC)** in Altium 365.
+
+**Read the docs: <https://docs.developer.altium.com/a365-erc-sdk/>**
 
 ## Overview
 
-The Altium ERC SDK enables workspace administrators and developers to build custom validation rules for electrical designs hosted in Altium 365. With this SDK, you can:
+A custom ERC check is a Python script that runs in Altium 365 against a design project. With the
+`altium_api.v1` SDK, your script can:
 
-- **Validate design rules** using Python-based custom logic against your project data
-- **Access project information** including components, nets, pins, and parameters
-- **Report violations** back to Altium 365 with actionable insights
-- **Reuse common patterns** through a comprehensive utilities library
+- **Load design data**: components, pins, nets, parameters, design rules, schematic documents and variants
+- **Follow electrical connections**: from a component to its pins, and from a pin to its net
+- **Select a variant**: check the base design or a named variant
+- **Report violations**: attach a reason to a component, pin, net or variant and return the result to Altium 365
 
-## Features
+```python
+from altium_api.v1 import ValidationResult, load_design_data
 
-### Custom Rule Development
-- Write Python scripts with your own validation logic
-- Access to complete design model data
-- Built-in utilities for common electrical checks
-- Easy-to-use API for reporting violations
 
-### Design Data Access
-- Load project components with designators, descriptions, and parameters
-- Query electrical nets with connection information
-- Access pin-level data with net connectivity
-- Retrieve and parse component parameters
+def onExecute(context, input_parameters):
+    project = load_design_data(context, input_parameters)
+    result = ValidationResult()
+    if project.schematic_model is None:
+        return result
+    for component in project.schematic_model.components:
+        if not (component.designator or "").strip():
+            result.add_violation("Component has no designator", component)
+    return result
+```
 
-### Utility Functions
-- Component classification helpers (IC, resistor, capacitor, etc.)
-- Net type detection (power, ground, chassis, USB)
-- Parameter parsing and value inference
-- Common ERC patterns pre-implemented
+## Documentation
 
-### Integration
-- Seamless integration with Altium 365 platform
-- Test runs with Console and Response output
-- Direct violation reporting in design projects
-
+- [Getting Started](https://docs.developer.altium.com/a365-erc-sdk/): create a check and test it on a project
+- [Design Model](https://docs.developer.altium.com/a365-erc-sdk/altium_api/): load design data and follow its connections
+- [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks/): report violations
+- [Reference](https://docs.developer.altium.com/a365-erc-sdk/reference/): every function, class and model of `altium_api.v1`
 
 ## License
 
-This SDK is provided as part of the Altium 365 platform. Usage requires a valid Custom ERC Checks license.
-
----
-
-**Built for Altium 365**  
-*Making custom electrical validation accessible to everyone*
-
+The SDK is provided as part of the Altium 365 platform. Usage requires a valid Custom ERC Checks license.
