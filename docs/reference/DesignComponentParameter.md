@@ -4,8 +4,8 @@ Represents a parameter associated with a component.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md#name) | `str` | The name of the parameter. |
-| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md#value) | `str \| None` | The value of the parameter. |
+| [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md#name) | `str` | Key used to look up a component property, such as `Voltage` or `Tolerance`. |
+| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md#value) | `str \| None` | Text stored for the property, including any units or symbols such as `16V` or `5%`. |
 
 ## Fields
 
@@ -13,10 +13,17 @@ Represents a parameter associated with a component.
 
 **Type:** `str`
 
-The name of the parameter.
+Key used to look up a component property, such as `Voltage` or `Tolerance`.
+
+The SDK [merges component and part parameters](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters)
+without regard to case. Different names, such as `Voltage` and `Voltage Rating`,
+are still separate keys.
 
 ### value
 
 **Type:** `str | None`
 
-The value of the parameter.
+Text stored for the property, including any units or symbols such as `16V` or `5%`.
+
+A named parameter can have a missing or blank value. Use `(parameter.value or "").strip()`
+when a check requires nonblank text.

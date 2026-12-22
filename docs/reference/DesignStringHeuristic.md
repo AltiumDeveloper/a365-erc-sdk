@@ -8,8 +8,8 @@ Also importable as `StringHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#confidence) | `str` | Confidence in the inferred value, or UNKNOWN when unavailable. |
-| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#value) | `str \| None` | The inferred value, or null when it could not be determined. |
+| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#confidence) | `str` | How much confidence the service assigns to the label, not a guarantee that the label is correct. |
+| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#value) | `str \| None` | Inferred label, such as `LED` for a component category or `Diode` for its group. |
 
 ## Fields
 
@@ -17,14 +17,18 @@ Also importable as `StringHeuristic`.
 
 **Type:** `str`
 
-Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values.
+How much confidence the service assigns to the label, not a guarantee that the label is correct.
 
-The confidence label the service assigned to this inference.
+Known labels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new labels.
+See [Working with inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#working-with-inferred-values)
+for how to use confidence in a check.
 
 ### value
 
 **Type:** `str | None`
 
-The inferred value, or null when it could not be determined.
+Inferred label, such as `LED` for a component category or `Diode` for its group.
 
-The classification label assigned to the design object.
+`None` means no label was returned. The service can also return the literal
+string `"Unknown"`, so checking only for non-empty text does not establish
+that the classification is useful.

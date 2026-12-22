@@ -4,8 +4,8 @@ The schematic portion of the design, containing components and nets for the requ
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`components`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]` | The components included in this schematic model. |
-| [`nets`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]` | The electrical nets connecting pins in this schematic model. |
+| [`components`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]` | Component placements in the selected design, each with its own pins and parameters. |
+| [`nets`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]` | Electrical connections in the selected design, each with its connected pins and attached rules. |
 
 ## Fields
 
@@ -13,14 +13,16 @@ The schematic portion of the design, containing components and nets for the requ
 
 **Type:** `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]`
 
-The components included in this schematic model.
+Component placements in the selected design, each with its own pins and parameters.
 
-Components in this snapshot. Each component carries its pins and parameters.
+Start here for checks that run once per component, such as checking a required
+parameter. Two placements can refer to the same library item.
 
 ### nets
 
 **Type:** `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]`
 
-The electrical nets connecting pins in this schematic model.
+Electrical connections in the selected design, each with its connected pins and attached rules.
 
-Electrical nets in this snapshot, including their pins and attached design rules.
+Start here for checks that run once per net. Following `pin.net` from every
+component instead can visit the same net many times.

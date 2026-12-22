@@ -35,6 +35,8 @@ The [model fields](https://docs.developer.altium.com/a365-erc-sdk/reference.md) 
 whose type includes `None` can still have a null value. Use `model_dump()` or
 `model_dump_json()` to serialize a model.
 
+## Follow electrical connections
+
 On a loaded project, `pin.net` is the same `DesignSchematicNet` instance as the
 matching entry in `project.schematic_model.nets`. Use `pin.net.name` for its name.
 `pin.component` refers to its owning placement when that placement can be resolved.
@@ -45,18 +47,86 @@ omit unresolved targets. `variation.no_variant_component` is the base placement;
 Both carry their own values, even when they have the same component ID and hierarchy path.
 Pin back-references serialize as keys so a snapshot can be saved without cycles.
 
+Use `component.design_component_id`, `pin.pin_id`, and `net.net_id` for object IDs.
+`component.library_component_id` identifies the library item;
+`component.library_component_revision_id` identifies its specific revision.
+Either can be `None` when unavailable.
+
+## Understanding pin properties
+
+Suppose `U2` has two ground pins. Both can have the [name](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#name)
+`GND`, but their numbers might be `3` and `7`. Their full names might be `U2-3`
+and `U2-7`. Use `pin.number` to distinguish them and `pin.net` to check what
+each one actually connects to.
+
+`electrical_type` records the schematic classification. `direction` is a shorter
+label derived from it. Here are some examples, not an exhaustive list:
+
+| `pin.electrical_type` | `pin.direction` |
+| --- | --- |
+| `eElectricInput` | `In` |
+| `eElectricOutput` | `Out` |
+| `eElectricIO` | `BiDir` |
+| `eElectricPassive` | `Passive` |
+| `eElectricPower` | `Pwr` |
+| `eElectricHiZ` | `HiZ` |
+| `eElectricOpenCollector` | `OC` |
+
+[Functions](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#functions) describe the roles a pin
+can serve. A pin can list multiple functions but have only one electrical type.
+A `Passive` pin does not imply that the component itself is passive.
+
+## Working with inferred values
+
+The component's vault type (`component.type_`) is assigned by a user. The service
+infers the following properties when it generates design data:
+
+| Property | Question it helps answer |
+| --- | --- |
+| [component.category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) | What kind of part is this, for example an LED? |
+| [component.group](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | Which broader family does it belong to, for example diodes? |
+| [component.is_passive](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#is_passive) | Is this particular part classified as passive? |
+| [net.is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) | Is this connection part of the power distribution network? |
+
+Read `.value` for the result and `.confidence` for the service's assessment of it.
+`HIGH`, `MEDIUM` and `LOW` describe confidence, not certainty. `UNKNOWN` means
+confidence is unavailable, even if a value was returned. A check that requires
+strong evidence can explicitly select `HIGH`:
+
+```python
+project = load_design_data(context, input_parameters)
+if project.schematic_model is not None:
+    for net in project.schematic_model.nets:
+        power = net.is_power
+        if power.value is True and power.confidence == "HIGH":
+            print(net.name)
+```
+
+Do not treat every other net as a signal net. A negative result (`False`),
+a missing result (`None`) and a positive result with low confidence are different cases.
+
+The model names are [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) and
+[`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md);
+`StringHeuristic` and `BooleanHeuristic` are aliases of the same classes.
+
+## Handling unavailable data
+
 `schematic_model`, `schematics`, `variants` and `configuration` can be `None`.
 When their owner is present, all `parameters`, component `pins`, net `pins` and
 `rules`, schematic `parent_documents`, variant `variations`, and configuration
 `custom_checks` are tuples, empty when there are no entries.
 
-Use `component.design_component_id`, `pin.pin_id`, and `net.net_id` for object IDs.
-`component.library_component_id` identifies the library item;
-`component.library_component_revision_id` identifies its specific revision.
-Either can be `None` when unavailable.
-The component's vault type is `component.type_`. Its `category`, `group`, and `is_passive`,
-and the net's `is_power`, each have a `value` and `confidence`. A `None` value means
-unknown; for example, `net.is_power.value is False` is different from `None`.
-The model names are [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) and
-[`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md);
-`StringHeuristic` and `BooleanHeuristic` are aliases of the same classes.
+For optional collections such as [diff_pair_classes](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair_classes),
+distinguish unavailable data from an empty list of memberships when it matters to your check:
+
+```python
+classes = net.diff_pair_classes
+if classes is None:
+    print("Class information unavailable")
+elif not classes:
+    print("No classes listed")
+else:
+    print(", ".join(classes))
+```
+
+If both cases should skip the check, iterate over `net.diff_pair_classes or ()`.
