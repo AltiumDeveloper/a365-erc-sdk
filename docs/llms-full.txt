@@ -5,13 +5,6 @@
 Custom electrical rule checks (ERC) use Python scripts to validate Altium 365
 project data and report violations against specific design objects.
 
-This guide describes how to create and test a custom check using the Altium
-Python SDK v1. The example reports a violation if a component's `Voltage`
-parameter is missing or blank.
-
-**Prerequisites:** An Altium 365 workspace project with at least one schematic
-component and the project ID (GUID) for the test run.
-
 ## How a check runs
 
 Each script must define `onExecute(context, input_parameters)`. Altium 365
@@ -31,11 +24,16 @@ including the project ID.
 
 ![Custom ERC check creation dialog](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-1-43308dfed9afe9e2c887b8186ca2d7d7.jpg)
 
+:::note
+When you select **Create Script**, Altium 365 opens the editor with a default
+script. When run, the script reports a violation against the first component
+it finds in the schematic, regardless of the component's properties.
+:::
+
 ### Test violation reporting
 
-Replace the default script template with the following code. This script
-prints the component count and reports a test violation against the first
-component, regardless of its properties.
+Replace the default script with the following Altium Python SDK v1 example.
+It also prints the component count to the **Console**.
 
 ```python
 from altium_api.v1 import ValidationResult, load_design_data
@@ -55,8 +53,9 @@ def onExecute(context, input_parameters):
     return result
 ```
 
-Select **Save**, then **Test Run**. In **Script Run Parameters**, enter your
-project GUID in the **Value** column next to **ProjectId**. Select **Run**.
+Select **Save**, then **Test Run**. In **Script Run Parameters**, enter the
+project ID (GUID) in the **Value** column next to **ProjectId**. Use a workspace
+project with at least one schematic component. Select **Run**.
 
 ![Test Run project prompt](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-2-9f4204ede298f6ed43065fd69012ce27.jpg)
 
@@ -118,11 +117,17 @@ The message describes the problem. The object identifies where it occurred.
 
 ### Design data
 
-Read project information from `project.schematics`, `project.variants` and
-`project.configuration`. Use `project.schematic_model` for electrical checks.
-The following examples use `model` from the first script. Insert each example
-inside `onExecute` after the check for `model is None`, with the same indentation
-as `result = ValidationResult()`.
+The `project` object lists the schematic sheets in `project.schematics` and
+the design variants in `project.variants`. Project settings are available
+in `project.configuration`.
+
+For electrical checks, use `project.schematic_model` to access components,
+pins and nets.
+
+The script in [Test violation reporting](https://docs.developer.altium.com/a365-erc-sdk/index.md#test-violation-reporting) assigns
+`project.schematic_model` to `model`. To try one of the examples below,
+insert it in that script just above `result = ValidationResult()`, at the
+same indentation level.
 
 ### Components, pins and nets
 
