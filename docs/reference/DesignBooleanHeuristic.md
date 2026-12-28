@@ -18,7 +18,7 @@ Also importable as `BooleanHeuristic`.
 How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
-or `False` can still have `UNKNOWN` confidence. Allow for new levels.
+or `False` can still have `UNKNOWN` confidence.
 See [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values).
 
 ### value

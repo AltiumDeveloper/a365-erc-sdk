@@ -17,7 +17,7 @@ Also importable as `StringHeuristic`.
 
 How confident Altium 365 is in the label. Even a `HIGH` confidence label can be wrong.
 
-Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new levels. See
+Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. See
 [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values) for how to use confidence
 in a check.
 

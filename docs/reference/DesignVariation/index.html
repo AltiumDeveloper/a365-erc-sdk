@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">DesignVariation | Altium Python SDK</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="DesignVariation | Altium Python SDK"><meta data-rh="true" name="description" content="One difference between a variant and the base design, such as a component that is not fitted."><meta data-rh="true" property="og:description" content="One difference between a variant and the base design, such as a component that is not fitted."><link data-rh="true" rel="icon" href="/a365-erc-sdk/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation/"><link data-rh="true" rel="alternate" href="https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation/" hreflang="x-default"><link data-rh="true" rel="alternate" type="text/markdown" href="/a365-erc-sdk/reference/DesignVariation.md"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DesignVariation","item":"https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation"}]}</script><link rel="stylesheet" href="/a365-erc-sdk/assets/css/styles.5c14a8cc.css">
-<script src="/a365-erc-sdk/assets/js/runtime~main.42d37601.js" defer="defer"></script>
-<script src="/a365-erc-sdk/assets/js/main.98d7a4ae.js" defer="defer"></script>
+<script src="/a365-erc-sdk/assets/js/runtime~main.cf543b2b.js" defer="defer"></script>
+<script src="/a365-erc-sdk/assets/js/main.f3dcc595.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -25,8 +25,7 @@ different values. Read each object&#x27;s properties separately.</p>
 <p><strong>Type:</strong> <code>str</code></p>
 <p>How the variant changes the component compared with the base design.</p>
 <table><thead><tr><th>Known value</th><th>Effect</th></tr></thead><tbody><tr><td><code>NONE</code></td><td>No variation is applied.</td></tr><tr><td><code>NOT_FITTED</code></td><td>The assembly omits the component.</td></tr><tr><td><code>ALTERNATE</code></td><td>A different component replaces the original.</td></tr></tbody></table>
-<p><code>&quot;NONE&quot;</code> is a string, not Python&#x27;s <code>None</code>. Allow for new values. Do not treat
-an unrecognized value as <code>ALTERNATE</code>.</p>
+<p>Do not treat an unrecognized value as <code>ALTERNATE</code>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="no_variant_component">no_variant_component<a href="#no_variant_component" class="hash-link" aria-label="Direct link to no_variant_component" title="Direct link to no_variant_component" translate="no">​</a></h3>
 <p><strong>Type:</strong> <a class="" href="/a365-erc-sdk/reference/DesignComponent/"><code>DesignComponent</code></a></p>
 <p>Original component before the variant is applied.</p>

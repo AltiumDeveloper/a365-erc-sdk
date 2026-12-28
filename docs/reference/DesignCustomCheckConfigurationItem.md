@@ -31,7 +31,7 @@ Controls whether a violation is reported and which severity it receives.
 | `ERROR` | Report an error. |
 | `FATAL` | Report a fatal error. |
 
-Allow for new levels. Do not interpret an unfamiliar value as `NO_REPORT`.
+Do not interpret an unfamiliar value as `NO_REPORT`.
 
 ### name
 

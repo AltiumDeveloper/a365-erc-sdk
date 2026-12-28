@@ -78,7 +78,19 @@ Inferred component classification, such as `LED`, `Resistor` or `Amplifier`.
 
 Use `component.category.value` to target a particular kind of component. Check
 `component.category.confidence` before relying on the classification.
-The label `"Unknown"` is a string, not Python's `None`.
+
+| [Group](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | Known categories |
+| --- | --- |
+| `Audio` | `Buzzer`, `Microphone`, `Speaker` |
+| `Crystal` | `Crystal`, `Oscillator` |
+| `Diode` | `Bridge`, `Diode`, `LED` |
+| `IC` | `Amplifier`, `DataConverter`, `IC`, `Interface`, `Logic`, `Memory` |
+| `Inductor` | `Ferrite`, `Inductor` |
+| `Mechanical` | `Mechanical`, `MetalScreeningBox`, `SteelSpacer` |
+| `Resistor` | `NetTie`, `Resistor`, `Thermistor`, `Varistor` |
+| Same as the category | `Antenna`, `Battery`, `Cable`, `Capacitor`, `Connector`, `Display`, `Fiducial`, `Filter`, `Fuse`, `Graphical`, `Meter`, `Motor`, `PCBModule`, `PowerSupply`, `Relay`, `Switch`, `TestPoint`, `Transformer`, `Transistor`, `Unknown`, `VacuumTube` |
+
+Values are case-sensitive. `Unknown` means that Altium 365 could not identify the category.
 
 ### group
 
@@ -86,7 +98,7 @@ The label `"Unknown"` is a string, not Python's `None`.
 
 The broader family the component belongs to, such as `Diode` for an LED.
 
-An `Amplifier` can belong to the `IC` group. For a resistor, both labels can be `Resistor`.
+See [category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) for the categories in each group.
 
 ### is_passive
 

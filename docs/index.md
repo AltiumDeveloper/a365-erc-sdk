@@ -16,11 +16,14 @@ calls it once per run. `context` provides access to Altium 365, and
 
 ## Create and test a check
 
-1. In your Altium 365 workspace, open **Admin > Customization > Electrical Rule Checks**.
-2. Select **Add Check** and name the check **Required Voltage parameter**.
-3. In the **Implementation** column for the new check, select **Select implementation > Script**.
+1. In your Altium 365 workspace, open **Admin > Extension Points > Project** and select the **Validation** tab.
 
-![Electrical Rule Checks list with the Implementation menu open](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-1-d0209661ffc43610a04bd6932389bf14.png)
+   ![Validation tab with the Electrical Rule Checks list](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-1-26f61801d5558ff5a17bac43033f5874.png)
+
+2. Select **Add**. A new check named **Default Name** appears in the list.
+3. In the **Check** column for the new check, select **Assign > Create Script**.
+
+   ![Assign menu with the Create Script and Create Text Rule options](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-2-b591a5fde9fed46753d8781651392cd8.png)
 
 :::note
 The editor opens with a default script. It always reports a violation on the
@@ -50,11 +53,11 @@ def onExecute(context, input_parameters):
     return result
 ```
 
-Select **Save**, then **Test Run**. In **Script Run Parameters**, enter the
-project ID (GUID) in the **Value** column next to **ProjectId**. Use a workspace
-project with at least one schematic component. Select **Run**.
+Select **Save**, then **Test Run**. In **Script Run Parameters**, open the
+**Value** list next to **ProjectId** and select a project with at least one
+schematic component. Select **Run**.
 
-![Script Run Parameters dialog with a project ID entered](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-2-13f6034f65522d9dcb8397493bcd8d09.png)
+![Script Run Parameters dialog with the project list open](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-3-ced11ba6c45a297dafa9e99d0cd42a90.png)
 
 ### Verify the result
 
@@ -62,15 +65,45 @@ project with at least one schematic component. Select **Run**.
 the loader. In this example, `Components: 3` means that the base design
 contains three components.
 
-![Console tab showing the component count](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-3.png)
+![Console tab showing the component count](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-4.png)
 
 **Response** displays the script result. For a design with at least one
 component, the `violations` entry contains `Test violation: first component`.
 
-![Response tab showing the test violation](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-4.png)
+![Response tab showing the test violation](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-5.png)
 
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
+
+### View the violation on the schematic
+
+You can also test a saved check from the **Validation** tab and open the
+violation in the design.
+
+1. Return to **Admin > Extension Points > Project** and select the **Validation** tab.
+2. Open the three-dot menu for the check and select **Test**.
+
+   ![Three-dot menu of a check with the Test option](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-6-d940e58f2ec53833d6c8430510118b0d.png)
+
+3. Select a project in the **Value** list, then select **Test**. A notification shows that the check is running.
+
+   ![Test Script dialog with the ProjectId parameter](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-7-228ce3498cc7872741d12e8b3ecd742a.png)
+
+4. When the notification changes to **Run successful**, select **Open Design**.
+
+   ![Run successful notification with the Open Design button](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-8-90fece3a98f9c67f7af0156037915feb.png)
+
+:::note
+**Run successful** means that the script finished without a runtime exception. It
+does not mean that the design has no violations.
+:::
+
+The design opens at the violation, with the affected object highlighted on the
+schematic. The **ERC Report** panel shows the message, the report level, the check
+name and the affected objects. The example below shows the violation from the
+default script.
+
+![Schematic with component C1 highlighted and the ERC Report panel open](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-9-fe945e647c9c5b06a6c31ce460a06c2e.png)
 
 ## Work with design data
 
@@ -171,7 +204,7 @@ def onExecute(context, input_parameters):
     return result
 ```
 
-Save the script and select **Test Run** again. Use the same project ID.
+Save the script and select **Test Run** again. Select the same project.
 
 ### Interpret the result
 

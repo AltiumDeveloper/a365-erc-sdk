@@ -41,8 +41,7 @@ How the variant changes the component compared with the base design.
 | `NOT_FITTED` | The assembly omits the component. |
 | `ALTERNATE` | A different component replaces the original. |
 
-`"NONE"` is a string, not Python's `None`. Allow for new values. Do not treat
-an unrecognized value as `ALTERNATE`.
+Do not treat an unrecognized value as `ALTERNATE`.
 
 ### no_variant_component
 
