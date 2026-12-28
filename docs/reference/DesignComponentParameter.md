@@ -1,6 +1,6 @@
 # DesignComponentParameter
 
-Represents a parameter associated with a component.
+A named property of a component, such as `Voltage` = `16V`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ Represents a parameter associated with a component.
 Key used to look up a component property, such as `Voltage` or `Tolerance`.
 
 The SDK [merges component and part parameters](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters)
-without regard to case. Different names, such as `Voltage` and `Voltage Rating`,
-are still separate keys.
+ignoring case. Different names, such as `Voltage` and `Voltage Rating`, are still
+separate keys.
 
 ### value
 
@@ -25,5 +25,5 @@ are still separate keys.
 
 Text stored for the property, including any units or symbols such as `16V` or `5%`.
 
-A named parameter can have a missing or blank value. Use `(parameter.value or "").strip()`
-when a check requires nonblank text.
+A named parameter can have a missing or blank value. Use `(parameter.value or
+"").strip()` when a check requires a value that is not blank.

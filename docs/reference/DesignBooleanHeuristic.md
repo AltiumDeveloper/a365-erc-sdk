@@ -1,14 +1,12 @@
 # DesignBooleanHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A Boolean inferred by the service, such as whether a net carries power.
+A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence.
 
 Also importable as `BooleanHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#confidence) | `str` | How much confidence the service assigns to the answer, independently of whether it is positive or negative. |
+| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#confidence) | `str` | How confident Altium 365 is in the answer, whether it is `True` or `False`. |
 | [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred answer to a yes-or-no question, or `None` if no answer is available. |
 
 ## Fields
@@ -17,11 +15,11 @@ Also importable as `BooleanHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the answer, independently of whether it is positive or negative.
+How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.
-See [Working with inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#working-with-inferred-values).
+See [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values).
 
 ### value
 

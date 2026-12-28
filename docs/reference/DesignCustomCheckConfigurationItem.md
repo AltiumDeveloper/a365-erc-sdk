@@ -1,10 +1,10 @@
 # DesignCustomCheckConfigurationItem
 
-Represents a custom check configuration item in the design.
+A custom check and how its violations are reported.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`custom_check_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | Identifier for matching a configuration entry to a specific custom check. |
+| [`custom_check_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | ID of the custom check. |
 | [`error_report_level`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#error_report_level) | `str` | Controls whether a violation is reported and which severity it receives. |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#name) | `str` | Display label chosen for the check, such as `Missing voltage rating`. |
 
@@ -14,7 +14,7 @@ Represents a custom check configuration item in the design.
 
 **Type:** `str`
 
-Identifier for matching a configuration entry to a specific custom check.
+ID of the custom check.
 
 Use the ID for comparisons and [name](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#name) for display.
 

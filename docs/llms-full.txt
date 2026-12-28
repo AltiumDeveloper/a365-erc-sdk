@@ -1,6 +1,6 @@
 <!-- https://docs.developer.altium.com/a365-erc-sdk/ -->
 
-# Getting started with custom ERC checks
+# Getting started with custom electrical rule checks
 
 Custom electrical rule checks (ERC) use Python scripts to validate Altium 365
 project data and report violations against specific design objects.
@@ -8,26 +8,25 @@ project data and report violations against specific design objects.
 ## How a check runs
 
 Each script must define `onExecute(context, input_parameters)`. Altium 365
-calls this function and supplies the execution context and input parameters,
-including the project ID.
+calls it once per run. `context` provides access to Altium 365, and
+`input_parameters` contains the run inputs, including the project ID.
 
-1. Pass both arguments to [load_design_data](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) to load the design snapshot.
-2. Apply the rule to the components, pins or nets in `project.schematic_model`.
-3. For each violation, call `result.add_violation()` with a description and the affected object.
-4. Return a [ValidationResult](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md). If the check finds no violations, return an empty result.
+1. Pass both arguments to [load_design_data](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) to load the design.
+2. Apply your rule to the components, pins or nets in `project.schematic_model`.
+3. For each violation, call [result.add_violation()](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md#add_violation) with a message and the affected object. Pass the object itself, not its ID or designator.
+4. Return the [ValidationResult](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md), even if it is empty.
 
 ## Create and test a check
 
 1. In your Altium 365 workspace, open **Admin > Customization > Electrical Rule Checks**.
-2. Select **Add** and name the check **Required voltage rating**.
-3. In the **Assigned** column for the new check, select **Assign > Create Script**.
+2. Select **Add Check** and name the check **Required Voltage parameter**.
+3. In the **Implementation** column for the new check, select **Select implementation > Script**.
 
-![Custom ERC check creation dialog](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-1-43308dfed9afe9e2c887b8186ca2d7d7.jpg)
+![Electrical Rule Checks list with the Implementation menu open](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-1-d0209661ffc43610a04bd6932389bf14.png)
 
 :::note
-When you select **Create Script**, Altium 365 opens the editor with a default
-script. When run, the script reports a violation against the first component
-it finds in the schematic, regardless of the component's properties.
+The editor opens with a default script. It always reports a violation on the
+first component, so you can confirm that reporting works.
 :::
 
 ### Test violation reporting
@@ -57,67 +56,30 @@ Select **Save**, then **Test Run**. In **Script Run Parameters**, enter the
 project ID (GUID) in the **Value** column next to **ProjectId**. Use a workspace
 project with at least one schematic component. Select **Run**.
 
-![Test Run project prompt](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-2-9f4204ede298f6ed43065fd69012ce27.jpg)
+![Script Run Parameters dialog with a project ID entered](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-2-13f6034f65522d9dcb8397493bcd8d09.png)
 
 ### Verify the result
 
-![Console and Response tabs](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-3-ec8bbb29b2f819c5ad62a12fa16b5836.jpg)
+**Console** displays output from `print()`, along with progress messages from
+the loader. In this example, `Components: 3` means that the base design
+contains three components.
 
-**Console** displays output from `print()`. The line `Components: 42`, for
-example, indicates that the base design contains 42 components.
+![Console tab showing the component count](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-3.png)
 
 **Response** displays the script result. For a design with at least one
-component, the `violations` field contains `Test violation: first component`.
+component, the `violations` entry contains `Test violation: first component`.
+
+![Response tab showing the test violation](https://docs.developer.altium.com/a365-erc-sdk/assets/images/screenshot-4.png)
 
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
 
-## Understand the building blocks
-
-### Script entry point
-
-The runner calls `onExecute(context, input_parameters)` once per execution.
-`context` provides access to Altium 365. `input_parameters` is a dictionary
-containing the inputs for the run, including the `ProjectId` entered in **Test Run**.
-Pass both arguments directly to the loader.
-
-### Loading a design
-
-`load_design_data(context, input_parameters)` returns a [DesignData](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md)
-snapshot. By default, `project.schematic_model` contains the base design.
-To check a specific assembly variant, pass its name as a keyword argument:
-
-```python
-project = load_design_data(context, input_parameters, variant_name="Production")
-```
-
-Use a variant name defined in the project. The selection affects the schematic
-model, not the list of variants in `project.variants`.
-
-### Returning the result
-
-Create one `ValidationResult()` per run. Each violation added to it becomes
-part of the response. Return the object from `onExecute`; the runner calls
-`to_result()` to convert it to a dictionary. The `violations` entry contains
-a JSON string. An empty result produces `"[]"`.
-
-### Reporting a violation
-
-Pass a message and the affected component, pin, net or variant to
-[add_violation](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md#add_violation). Pass the object
-itself rather than its ID or designator.
-
-```python
-result.add_violation("Missing voltage rating", component)
-```
-
-The message describes the problem. The object identifies where it occurred.
-
-## Main APIs to learn first
+## Work with design data
 
 ### Design data
 
-The `project` object lists the schematic sheets in `project.schematics` and
+`load_design_data` returns a [DesignData](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md) object, named
+`project` in these examples. It lists the schematic sheets in `project.schematics` and
 the design variants in `project.variants`. Project settings are available
 in `project.configuration`.
 
@@ -125,14 +87,14 @@ For electrical checks, use `project.schematic_model` to access components,
 pins and nets.
 
 The script in [Test violation reporting](https://docs.developer.altium.com/a365-erc-sdk/index.md#test-violation-reporting) assigns
-`project.schematic_model` to `model`. To try one of the examples below,
-insert it in that script just above `result = ValidationResult()`, at the
-same indentation level.
+`project.schematic_model` to `model`. To try one of the next two
+examples, insert it in that script just above `result = ValidationResult()`, at
+the same indentation level.
 
 ### Components, pins and nets
 
-Start with `model.components` for a check that applies to each placement.
-Follow `component.pins` and `pin.net` to identify the connections on each pin.
+Start with `model.components` for a check that applies to each component. Use
+`component.pins` and `pin.net` to find the net each pin connects to.
 
 ```python
 for component in model.components:
@@ -157,34 +119,19 @@ for component in model.components:
             print(parameter.name, parameter.value)
 ```
 
-`Voltage` and `Voltage Rating` are distinct names. A parameter can also exist
-without a value.
+Names must match in full: `Voltage` does not match `Voltage Rating`. A parameter
+can also exist without a value.
 
-### Inferred classifications
+### Variants and inferred values
 
-`component.category` identifies a type of part, such as `LED`. `component.group`
-identifies the broader family, such as `Diode`. Use `component.is_passive` to
-check whether a component is classified as passive and `net.is_power` to
-identify power connections.
+* `load_design_data` loads the base design unless you [choose a variant](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#choose-a-variant).
+* Altium 365 infers some properties. `component.is_passive` tells you whether a component is passive. `net.is_power` tells you whether a net carries power. Each has a `value` and a `confidence` level. Check both, as shown in [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values).
 
-Each classification provides a `value` and a `confidence` level. This example
-lists only nets classified as power connections with `HIGH` confidence:
-
-```python
-for net in model.nets:
-    power = net.is_power
-    if power.value is True and power.confidence == "HIGH":
-        print(net.name)
-```
-
-Nets omitted from this list are not necessarily signal nets. The classification
-may be unavailable or the confidence may be lower than `HIGH`.
-
-## A practical development flow
+## Write your own check
 
 1. Select the objects the rule applies to and confirm that the script finds them.
 2. Inspect the relevant properties in **Console** before writing the validation logic.
-3. Define the condition that constitutes a violation and attach each finding to the affected object.
+3. Define what counts as a violation, and report it on the affected object.
 4. Test the rule with a known passing case and a known failing case.
 
 ### Check a required parameter
@@ -192,8 +139,8 @@ may be unavailable or the confidence may be lower than `HIGH`.
 Replace the test script with the following rule. Set `TARGET` to the
 designator of the component to check. The default is `U1`.
 
-The rule matches the parameter name `Voltage` without regard to case.
-It requires a nonblank value but does not validate the numeric rating or units.
+The rule looks for a parameter named `Voltage`, ignoring case. It checks that
+the value is not blank, but does not check the number or units.
 
 ```python
 from altium_api.v1 import ValidationResult, load_design_data
@@ -235,20 +182,20 @@ For `TARGET = "U1"`, the possible outcomes are:
 
 * **No match:** `Components checked for U1: 0` means the rule did not evaluate any component. Verify the designator in `TARGET`.
 * **Violation:** `U1 requires a Voltage parameter` means the parameter is missing, has no value or contains only whitespace.
-* **Pass:** A positive component count and `"[]"` in `violations` indicate that every matching component has a nonblank value.
+* **Pass:** A positive component count and `"[]"` in `violations` indicate that every matching component has a value that is not blank.
 
-## Good practices for customer scripts
+## Best practices
 
 * Keep `onExecute` focused on loading data and returning the result. Put each rule in a separate function so it can be tested independently.
-* Distinguish missing data from a passing check. If a rule requires a schematic model, report an error when the model is unavailable.
-* Check inferred values explicitly. `False` is a negative result, while `None` means no result is available. Choose a confidence level appropriate for the rule.
-* Use `print()` for diagnostic output in **Console**. Use `add_violation()` for findings that belong in **Response**.
-* Attach each finding to the most specific object available. For example, report a pin connection issue against the pin rather than the entire component.
+* Don't let missing data look like a pass. If a rule requires a schematic model, report an error when the model is unavailable.
+* Check inferred values explicitly. `False` means no. `None` means the result is unavailable. Choose a confidence level appropriate for the rule.
+* Use `print()` for diagnostic output in **Console**. Use `add_violation()` for violations that belong in **Response**.
+* Report each violation on the most specific object available. If the issue is with one pin, report the pin, not the entire component.
 
-## What to read next
+## Next steps
 
-* [Design Model](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md) explains how to select a variant, follow electrical connections and handle unavailable data.
-* [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md) describes which objects a check can report and how the runner groups violations.
+* [Design Model](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md) explains how to select a variant, follow electrical connections and handle missing data.
+* [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md) describes which objects a check can report and how violations are grouped.
 * [SDK reference](https://docs.developer.altium.com/a365-erc-sdk/reference.md) lists the functions, models and fields in `altium_api.v1`, including their types and examples.
 
 ---
@@ -257,67 +204,82 @@ For `TARGET = "U1"`, the possible outcomes are:
 
 # Design Model
 
-Use `altium_api.v1` to load a design and follow its electrical connections.
-For reporting rule violations, see [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md). Model
-classes can be imported from the same namespace or accessed through `models`:
-
-```python
-from altium_api.v1 import DesignData, models
-
-assert DesignData is models.DesignData
-```
+Use `load_design_data` to load a design, then follow the links between its
+components, pins and nets. To report violations, see [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md).
 
 ## Load design data
 
-`load_design_data(context, input_parameters)` returns a `DesignData` snapshot.
-Pass `design_id` (a GUID or workspace GRID) or `upload_id`. If both are supplied,
-`upload_id` takes precedence. Use `project_revision_id` to select a project revision.
-Each key is also accepted in camelCase and PascalCase, such as `designId` or `UploadId`.
-`project_id` is an alias for `design_id`; a supplied design ID takes precedence.
+### Choose a design
 
-The design ID is a lookup input and is not returned on the snapshot. An upload
-can be loaded without a managed project ID.
-`project.version` is the stored design-data schema version, or `None` when unavailable.
+When your check runs, Altium 365 puts the project ID in `input_parameters`. Pass
+`input_parameters` to the loader to load that project:
 
-Read components and nets from `project.schematic_model`, and project metadata,
-schematics and variants from the root. Omit both `variant_name` and `variant_id`,
-or leave both blank, for the base design. Pass a variant name or ID for a named variant.
-Filtering affects only the schematic model; the variant catalog stays complete.
-Pass selectors as keyword arguments, not as entries in the runner's dictionary:
-`load_design_data(context, input_parameters, variant_name="Production")`.
-The SDK returns available data even while a newer generation is running. When
-there is no snapshot, the loader distinguishes an in-progress generation from no data.
+```python
+project = load_design_data(context, input_parameters)
+```
 
-The [model fields](https://docs.developer.altium.com/a365-erc-sdk/reference.md) are frozen. Collections are tuples; a required field
-whose type includes `None` can still have a null value. Use `model_dump()` or
-`model_dump_json()` to serialize a model.
+The loader returns a [DesignData](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md) object.
+
+To load a different design, pass your own dictionary instead:
+
+```python
+project = load_design_data(context, {"project_id": "YOUR-PROJECT-ID"})
+```
+
+The keys in the dictionary depend on what you want to load:
+
+| What to load | Keys |
+| --- | --- |
+| A project | `project_id` |
+| A specific revision of a project | `project_id` and `project_revision_id` |
+| An uploaded design | `upload_id` |
+
+### Choose a variant
+
+The base design is loaded by default. To load a variant, pass either `variant_name`
+or `variant_id` as a keyword argument, not in `input_parameters`:
+
+```python
+project = load_design_data(context, input_parameters, variant_name="Production")
+```
+
+Use a variant name defined in the project. Only `project.schematic_model` changes.
+`project.variants` still lists every variant.
+
+### If data is not available
+
+The loader raises `RuntimeError` if there is no design data. The message tells you
+whether the data is still being generated. If a newer version is being generated,
+the loader returns the data that is already available.
 
 ## Follow electrical connections
 
-On a loaded project, `pin.net` is the same `DesignSchematicNet` instance as the
-matching entry in `project.schematic_model.nets`. Use `pin.net.name` for its name.
-`pin.component` refers to its owning placement when that placement can be resolved.
-Components and pins always have a `document`. It is the same object
-as the matching entry in `project.schematics` when available. Parent-document lists
-omit unresolved targets. `variation.no_variant_component` is the base placement;
-`variation.component` is the fitted placement, or `None` for a not-fitted part.
-Both carry their own values, even when they have the same component ID and hierarchy path.
-Pin back-references serialize as keys so a snapshot can be saved without cycles.
+Use these properties to move between objects:
 
-Use `component.design_component_id`, `pin.pin_id`, and `net.net_id` for object IDs.
-`component.library_component_id` identifies the library item;
-`component.library_component_revision_id` identifies its specific revision.
-Either can be `None` when unavailable.
+* `pin.net` is the net connected to the pin, or `None` if the SDK can't find it.
+* `pin.component` is the component that owns the pin, or `None` if the SDK can't find it.
+* `component.document` and `pin.document` are the schematic sheets they appear on.
+* `variation.no_variant_component` is the original component. [`variation.component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#component) is the fitted one, or `None` if the component is not fitted.
 
-## Understanding pin properties
+Use these properties to identify objects:
+
+| Property | Identifies |
+| --- | --- |
+| `component.design_component_id` | The component in the design |
+| `pin.pin_id` | The pin |
+| `net.net_id` | The net |
+| `component.library_component_id` | The library item, or `None` if unavailable |
+| `component.library_component_revision_id` | The specific revision of the library item, or `None` if unavailable |
+
+## Understand pin properties
 
 Suppose `U2` has two ground pins. Both can have the [name](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#name)
 `GND`, but their numbers might be `3` and `7`. Their full names might be `U2-3`
 and `U2-7`. Use `pin.number` to distinguish them and `pin.net` to check what
 each one actually connects to.
 
-`electrical_type` records the schematic classification. `direction` is a shorter
-label derived from it. Here are some examples, not an exhaustive list:
+`electrical_type` is the type assigned in the schematic. `direction` is a shorter
+label derived from it. For example:
 
 | `pin.electrical_type` | `pin.direction` |
 | --- | --- |
@@ -330,25 +292,25 @@ label derived from it. Here are some examples, not an exhaustive list:
 | `eElectricOpenCollector` | `OC` |
 
 [Functions](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#functions) describe the roles a pin
-can serve. A pin can list multiple functions but have only one electrical type.
-A `Passive` pin does not imply that the component itself is passive.
+can serve. A pin can list several functions but has only one electrical type.
+A component with `Passive` pins is not necessarily passive itself.
 
-## Working with inferred values
+## Use inferred values
 
-The component's vault type (`component.type_`) is assigned by a user. The service
-infers the following properties when it generates design data:
+Altium 365 infers these properties from the design. `component.type_` is
+different: a user assigns it.
 
 | Property | Question it helps answer |
 | --- | --- |
-| [component.category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) | What kind of part is this, for example an LED? |
-| [component.group](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | Which broader family does it belong to, for example diodes? |
-| [component.is_passive](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#is_passive) | Is this particular part classified as passive? |
-| [net.is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) | Is this connection part of the power distribution network? |
+| [component.category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) | What kind of component is this, such as an LED? |
+| [component.group](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | Which broader family does it belong to, such as diodes? |
+| [component.is_passive](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#is_passive) | Is this component classified as passive? |
+| [net.is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) | Is this net part of the power distribution network? |
 
-Read `.value` for the result and `.confidence` for the service's assessment of it.
-`HIGH`, `MEDIUM` and `LOW` describe confidence, not certainty. `UNKNOWN` means
-confidence is unavailable, even if a value was returned. A check that requires
-strong evidence can explicitly select `HIGH`:
+Read `.value` for the result and `.confidence` for how reliable it is: `HIGH`,
+`MEDIUM`, `LOW` or `UNKNOWN`. Even a `HIGH` confidence result can be wrong.
+`UNKNOWN` means confidence is unavailable, even if there is a value. If your check
+needs strong evidence, select only `HIGH`:
 
 ```python
 project = load_design_data(context, input_parameters)
@@ -362,19 +324,21 @@ if project.schematic_model is not None:
 Do not treat every other net as a signal net. A negative result (`False`),
 a missing result (`None`) and a positive result with low confidence are different cases.
 
-The model names are [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) and
-[`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md);
-`StringHeuristic` and `BooleanHeuristic` are aliases of the same classes.
+For details, see [DesignStringHeuristic](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) and
+[DesignBooleanHeuristic](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md).
 
-## Handling unavailable data
+## Handle missing data
 
-`schematic_model`, `schematics`, `variants` and `configuration` can be `None`.
-When their owner is present, all `parameters`, component `pins`, net `pins` and
-`rules`, schematic `parent_documents`, variant `variations`, and configuration
-`custom_checks` are tuples, empty when there are no entries.
+Models are read-only. If a field's type includes `None`, check for `None` before
+using it. On `project`, this applies to `schematic_model`, `schematics`,
+`variants`, `configuration` and `version`.
 
-For optional collections such as [diff_pair_classes](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair_classes),
-distinguish unavailable data from an empty list of memberships when it matters to your check:
+Most collections, such as `parameters` and `pins`, are never `None`. They are
+empty when there are no entries.
+
+Some collections, such as [diff_pair_classes](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair_classes),
+can be `None`. Here, `None` means the data is unavailable, and an empty collection
+means there are no entries:
 
 ```python
 classes = net.diff_pair_classes
@@ -386,7 +350,12 @@ else:
     print(", ".join(classes))
 ```
 
-If both cases should skip the check, iterate over `net.diff_pair_classes or ()`.
+To treat both cases the same way, iterate over `net.diff_pair_classes or ()`.
+
+## Save a design
+
+Use `model_dump()` or `model_dump_json()` to save any model. In the output, a
+pin's links to its component and net contain only their IDs.
 
 ---
 
@@ -394,9 +363,8 @@ If both cases should skip the check, iterate over `net.diff_pair_classes or ()`.
 
 # Custom Validation
 
-Use `ValidationResult` from `altium_api.v1` to report what a rule found and
-which design objects need attention. Create one result per run and return it
-from `onExecute`, even when the design passes every check.
+Use `ValidationResult` to report the violations your check finds. Create one result
+per run, add each violation to it, and return the result from `onExecute`.
 
 ```python
 from altium_api.v1 import ValidationResult, load_design_data
@@ -404,30 +372,43 @@ from altium_api.v1 import ValidationResult, load_design_data
 
 def onExecute(context, input_parameters):
     project = load_design_data(context, input_parameters)
+    model = project.schematic_model
+    if model is None:
+        raise RuntimeError("No schematic model is available for this project")
+
     result = ValidationResult()
-    if project.schematic_model is None:
-        return result
-    for component in project.schematic_model.components or ():
+    for component in model.components:
         if not (component.designator or "").strip():
             result.add_violation("Component has no designator", component)
     return result
 ```
 
-## Validation
+If the check finds no violations, return the empty result. If the check can't run,
+raise an error. An empty result would look like a pass.
 
-See [`ValidationResult`](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md) for the method signatures.
+## Report a violation
 
-`add_violation(violation_reason, obj)` attaches a human-readable reason to a
-v1 component, net, pin, or variant. Pass the object itself, not
-its ID. Unsupported objects raise `TypeError`.
+Call `add_violation()` with a message and the affected object:
 
-A pin violation carries the variant ID and name when the owner is a fitted variation
-or the schematic was loaded with a filter matching one catalog variant. Unfiltered
-schematic rows have no per-row variant field; the SDK does not guess it from a pin ID.
+```python
+result.add_violation("Component has no designator", component)
+```
 
-`to_result()` groups findings by document and reason. It returns a dictionary
-whose `violations` value is a JSON string; an empty result contains `"[]"`.
-The runner calls this method when you return a `ValidationResult`.
+The object can be a component, pin, net or variant. Pass the object itself, not
+its ID. Any other type raises `TypeError`.
+
+## What the result contains
+
+Altium 365 converts the returned result to JSON. Violations are grouped if they
+have the same message and are on the same schematic sheet. If there are no
+violations, the list is empty (`[]`).
+
+A component or pin violation also includes the variant ID and name in these cases:
+
+* You loaded a specific variant.
+* The component is the fitted component of a variation, or the pin belongs to one.
+
+For method details, see [ValidationResult](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md).
 
 ---
 
@@ -435,42 +416,42 @@ The runner calls this method when you return a `ValidationResult`.
 
 # Reference
 
-Everything below is importable from `altium_api.v1`. Model classes are also available through `altium_api.v1.models`. Model instances are frozen, and their collections are tuples.
+Import everything on this page from `altium_api.v1`. The models are also available from `altium_api.v1.models`. Models are read-only.
 
 ## Functions
 
 | Name | Description |
 | --- | --- |
-| [`load_design_data`](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) | Loads the design or upload named in the runner inputs and returns its design data snapshot. |
+| [`load_design_data`](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) | Loads a design and returns its data. |
 
 ## Models
 
 | Name | Description |
 | --- | --- |
-| [`DesignData`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md) | Represents the design data extracted from a design project. |
-| [`DesignSchematicModel`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md) | The schematic portion of the design, containing components and nets for the requested variant selection. |
-| [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md) | Represents a component in the design. |
-| [`DesignComponentParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md) | Represents a parameter associated with a component. |
-| [`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md) | Represents a pin on a component or part. |
-| [`DesignPinParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignPinParameter.md) | Represents a parameter associated with a pin. |
-| [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md) | Represents a net (electrical connection) in the design. |
-| [`DesignSchematicNetParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNetParameter.md) | Represents a parameter associated with a net. |
-| [`DesignDifferentialPair`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md) | Represents a differential pair and its associated positive and negative nets. |
-| [`DesignNetRule`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRule.md) | Represents a rule associated with a net. |
-| [`DesignNetRuleAttribute`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md) | Represents an attribute associated with a rule. |
-| [`DesignVariant`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md) | Represents a project variant in the design. |
-| [`DesignVariation`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md) | Represents a variation applied to a component within a project variant. |
-| [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md) | Represents a schematic document in the design. |
-| [`DesignConfiguration`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignConfiguration.md) | Represents the configuration settings for a design. |
-| [`DesignCustomCheckConfigurationItem`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md) | Represents a custom check configuration item in the design. |
-| [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
-| [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
+| [`DesignData`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md) | The data loaded for a design: its schematic model, sheets, variants and settings. |
+| [`DesignSchematicModel`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md) | The components and nets of the base design or the selected variant. |
+| [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md) | A component in the schematic, with its properties, parameters and pins. |
+| [`DesignComponentParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md) | A named property of a component, such as `Voltage` = `16V`. |
+| [`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md) | A pin of a component, with its electrical type and the net it connects to. |
+| [`DesignPinParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignPinParameter.md) | A named property of a pin, such as `Role` = `Supply`. |
+| [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md) | An electrical connection between pins. |
+| [`DesignSchematicNetParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNetParameter.md) | A named property of a net, such as `Impedance` = `50 Ohm`. |
+| [`DesignDifferentialPair`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md) | The positive and negative nets that carry a differential signal. |
+| [`DesignNetRule`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRule.md) | A design rule attached to a net, such as `Clearance`. |
+| [`DesignNetRuleAttribute`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md) | One setting of a net rule, such as `gap` = `6mil`. |
+| [`DesignVariant`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md) | An assembly variant of the project, such as `Prototype` or `Production`. |
+| [`DesignVariation`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md) | One difference between a variant and the base design, such as a component that is not fitted. |
+| [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md) | A schematic sheet in the project. |
+| [`DesignConfiguration`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignConfiguration.md) | The custom checks configured for a design. |
+| [`DesignCustomCheckConfigurationItem`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md) | A custom check and how its violations are reported. |
+| [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | A label that Altium 365 inferred, such as a component category, and its confidence. |
+| [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence. |
 
 ## Classes
 
 | Name | Description |
 | --- | --- |
-| [`ValidationResult`](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md) | Collects the violations a check finds and converts them to the runner response. |
+| [`ValidationResult`](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md) | Collects the violations a check finds. |
 
 ---
 
@@ -478,7 +459,7 @@ Everything below is importable from `altium_api.v1`. Model classes are also avai
 
 # load_design_data
 
-Loads the design or upload named in the runner inputs and returns its design data snapshot. See [Load design data](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#load-design-data) for the accepted inputs and variant selection.
+Loads a design and returns its data. See [Load design data](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#load-design-data) for examples.
 
 ```python
 def load_design_data(
@@ -494,14 +475,28 @@ def load_design_data(
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the design (`design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
-| `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
-| `variant_id` | `str \| None` | The ID of the variant to load. |
+| `context` | `ExecutionContext` | The execution context that Altium 365 passes to `onExecute`. |
+| `input_parameters` | `dict` | The dictionary that identifies the design to load. |
+| `variant_name` | `str \| None` | The name of the variant to load. Omit it to load the base design. |
+| `variant_id` | `str \| None` | The ID of the variant to load. Use it instead of `variant_name`. |
+
+`input_parameters` must contain `project_id` or `upload_id`:
+
+* If it contains both, the upload is loaded.
+* To load a specific project revision, add `project_revision_id`.
+* `design_id` is another name for `project_id`. If both are present, `design_id` is used.
+* Keys can also be in camelCase or PascalCase, such as `projectId` or `ProjectId`.
 
 ## Returns
 
-[`DesignData`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md): The loaded snapshot.
+[`DesignData`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md): The loaded design data.
+
+## Raises
+
+| Exception | When |
+| --- | --- |
+| `ValueError` | `input_parameters` contains neither a project ID nor an upload ID. |
+| `RuntimeError` | The design data is still being generated or is not available. |
 
 ---
 
@@ -509,15 +504,15 @@ def load_design_data(
 
 # DesignData
 
-Represents the design data extracted from a design project.
+The data loaded for a design: its schematic model, sheets, variants and settings.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`schematic_model`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#schematic_model) | [`DesignSchematicModel`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md)` \| None` | Components and electrical connections for the selected assembly variant. |
+| [`schematic_model`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#schematic_model) | [`DesignSchematicModel`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md)` \| None` | Components and nets of the base design or the selected variant. |
 | [`schematics`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#schematics) | `tuple[`[`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md)`, ...] \| None` | Schematic sheets in the project, including their file names and links to parent sheets. |
-| [`variants`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#variants) | `tuple[`[`DesignVariant`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md)`, ...] \| None` | The complete catalog of assembly variants, even when the schematic model is filtered. |
+| [`variants`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#variants) | `tuple[`[`DesignVariant`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md)`, ...] \| None` | All assembly variants in the project, whichever one is loaded. |
 | [`configuration`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#configuration) | [`DesignConfiguration`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignConfiguration.md)` \| None` | Design settings for custom electrical checks, including how to report violations. |
-| [`version`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#version) | `str \| None` | Schema version of the stored design snapshot, not the SDK version or project revision. |
+| [`version`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignData.md#version) | `str \| None` | Version of the design data format, not of the SDK or the project. |
 
 ## Fields
 
@@ -525,11 +520,11 @@ Represents the design data extracted from a design project.
 
 **Type:** [`DesignSchematicModel`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md)` | None`
 
-Components and electrical connections for the selected assembly variant.
+Components and nets of the base design or the selected variant.
 
-Omitting both selectors, passing `None` or leaving both blank selects the base design.
-For a named variant, pass `variant_name` or `variant_id` to
-[load_design_data](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md). Check for `None` before reading components or nets.
+The base design is loaded by default. To load a variant, pass `variant_name` or
+`variant_id` to [load_design_data](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md). Check for `None` before
+reading components or nets.
 
 ### schematics
 
@@ -544,10 +539,10 @@ follow its [document](https://docs.developer.altium.com/a365-erc-sdk/reference/D
 
 **Type:** `tuple[`[`DesignVariant`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md)`, ...] | None`
 
-The complete catalog of assembly variants, even when the schematic model is filtered.
+All assembly variants in the project, whichever one is loaded.
 
 Use each variant's [variations](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variations) to compare individual
-placements with the base design. `None` means the catalog is unavailable.
+components with the base design. `None` means the list is unavailable.
 
 ### configuration
 
@@ -562,10 +557,9 @@ the configured checks. These settings are not the results of a check run.
 
 **Type:** `str | None`
 
-Schema version of the stored design snapshot, not the SDK version or project revision.
+Version of the design data format, not of the SDK or the project.
 
-Use this string when comparing data formats across snapshots. It can be `None`
-when no schema version was recorded.
+It can be `None` when no version was recorded.
 
 ---
 
@@ -573,12 +567,12 @@ when no schema version was recorded.
 
 # DesignSchematicModel
 
-The schematic portion of the design, containing components and nets for the requested variant selection.
+The components and nets of the base design or the selected variant.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`components`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]` | Component placements in the selected design, each with its own pins and parameters. |
-| [`nets`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]` | Electrical connections in the selected design, each with its connected pins and attached rules. |
+| [`components`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]` | Components in the base design or the selected variant, each with its own pins and parameters. |
+| [`nets`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]` | Nets in the base design or the selected variant, each with its connected pins and attached rules. |
 
 ## Fields
 
@@ -586,16 +580,16 @@ The schematic portion of the design, containing components and nets for the requ
 
 **Type:** `tuple[`[`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)`, ...]`
 
-Component placements in the selected design, each with its own pins and parameters.
+Components in the base design or the selected variant, each with its own pins and parameters.
 
 Start here for checks that run once per component, such as checking a required
-parameter. Two placements can refer to the same library item.
+parameter. Two components can refer to the same library item.
 
 ### nets
 
 **Type:** `tuple[`[`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)`, ...]`
 
-Electrical connections in the selected design, each with its connected pins and attached rules.
+Nets in the base design or the selected variant, each with its connected pins and attached rules.
 
 Start here for checks that run once per net. Following `pin.net` from every
 component instead can visit the same net many times.
@@ -606,28 +600,28 @@ component instead can visit the same net many times.
 
 # DesignComponent
 
-Represents a component in the design.
+A component in the schematic, with its properties, parameters and pins.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`design_component_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#design_component_id) | `str` | Identifies the component within the design, not the library item it came from. |
+| [`design_component_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#design_component_id) | `str` | ID of the component in the design, not of the library item it came from. |
 | [`designator`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#designator) | `str \| None` | Reference used to locate the component on the schematic, such as `R1`, `C12` or `U3`. |
 | [`comment`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#comment) | `str \| None` | Text from the schematic's Comment property, often a value, part number or short label. |
-| [`description`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#description) | `str \| None` | Free text describing the part's purpose or specifications, such as `Precision resistor, 1%, 0603`. |
-| [`type_`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#type_) | `str \| None` | The first component type tag assigned by a user in the vault. |
+| [`description`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#description) | `str \| None` | Free text describing the component's purpose or specifications, such as `Precision resistor, 1%, 0603`. |
+| [`type_`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#type_) | `str \| None` | The first component type assigned by a user in the library. |
 | [`category`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) | [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | Inferred component classification, such as `LED`, `Resistor` or `Amplifier`. |
-| [`group`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | Broader family used to check related component categories together. |
-| [`is_passive`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | The semantic library's assessment of whether this individual component is passive. |
-| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters) | `tuple[`[`DesignComponentParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md)`, ...]` | Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`. |
-| [`pins`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins) | `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]` | Pins from all parts of the component, including their connections to schematic nets. |
-| [`document`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md) | The schematic sheet containing this placement. |
+| [`group`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#group) | [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md) | The broader family the component belongs to, such as `Diode` for an LED. |
+| [`is_passive`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | Whether the component is classified as passive. |
+| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters) | `tuple[`[`DesignComponentParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md)`, ...]` | Named properties of the component, such as `Voltage` and `Tolerance`. |
+| [`pins`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins) | `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]` | Pins of the component, including the pins of every part of a multi-part component. |
+| [`document`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md) | The schematic sheet that contains the component. |
 | [`footprint`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#footprint) | `str \| None` | Name of the PCB footprint associated with the component, such as `RES_0603`. |
-| [`hierarchy_path`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the placement within the schematic hierarchy, such as `Controller > Power`. |
-| [`library_component_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_id) | `str \| None` | Identifies the source library item across revisions. |
-| [`library_component_revision_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | Identifies the specific revision of the library item used by this placement. |
-| [`mpn`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#mpn) | `str \| None` | Manufacturer part number resolved from component parameters or the part catalog. |
-| [`pins_definitions`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`. |
-| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#value) | `str \| None` | Text resolved from component parameters, such as `10k`, `100nF` or a part identifier. |
+| [`hierarchy_path`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the component in the schematic hierarchy, such as `Controller > Power`. |
+| [`library_component_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_id) | `str \| None` | ID of the library item the component came from, the same for all its revisions. |
+| [`library_component_revision_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | ID of the library item revision used by this component. |
+| [`mpn`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#mpn) | `str \| None` | Manufacturer part number taken from component parameters or the part catalog. |
+| [`pins_definitions`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`. |
+| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#value) | `str \| None` | Text taken from component parameters, such as `10k`, `100nF` or a part identifier. |
 
 ## Fields
 
@@ -635,10 +629,10 @@ Represents a component in the design.
 
 **Type:** `str`
 
-Identifies the component within the design, not the library item it came from.
+ID of the component in the design, not of the library item it came from.
 
-The same ID and [hierarchy path](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#hierarchy_path) can appear on both the base and fitted
-components of a [variation](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md). Compare their values separately.
+To compare the base and fitted components of a variation, see
+[DesignVariation.component](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#component).
 
 ### designator
 
@@ -655,14 +649,14 @@ violation, pass the component itself to [add_violation](https://docs.developer.a
 
 Text from the schematic's Comment property, often a value, part number or short label.
 
-For example, a resistor's comment might contain a part number while its [value](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#value)
+A resistor's comment might contain a part number while its [value](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#value)
 is `10k`. Do not rely on the comment alone to determine resistance.
 
 ### description
 
 **Type:** `str | None`
 
-Free text describing the part's purpose or specifications, such as `Precision resistor, 1%, 0603`.
+Free text describing the component's purpose or specifications, such as `Precision resistor, 1%, 0603`.
 
 For checks that compare individual properties, look for named [parameters](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters)
 instead of parsing this text.
@@ -671,7 +665,7 @@ instead of parsing this text.
 
 **Type:** `str | None`
 
-The first component type tag assigned by a user in the vault.
+The first component type assigned by a user in the library.
 
 Unlike [category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category), this tag is not inferred. A component can have a
 category even when `type_` is `None`.
@@ -682,7 +676,7 @@ category even when `type_` is `None`.
 
 Inferred component classification, such as `LED`, `Resistor` or `Amplifier`.
 
-Use `component.category.value` to target a particular kind of part. Check
+Use `component.category.value` to target a particular kind of component. Check
 `component.category.confidence` before relying on the classification.
 The label `"Unknown"` is a string, not Python's `None`.
 
@@ -690,16 +684,15 @@ The label `"Unknown"` is a string, not Python's `None`.
 
 **Type:** [`DesignStringHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md)
 
-Broader family used to check related component categories together.
+The broader family the component belongs to, such as `Diode` for an LED.
 
-For example, an `LED` can belong to the `Diode` group and an `Amplifier` to the
-`IC` group. For a resistor, both labels can be `Resistor`.
+An `Amplifier` can belong to the `IC` group. For a resistor, both labels can be `Resistor`.
 
 ### is_passive
 
 **Type:** [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md)
 
-The semantic library's assessment of whether this individual component is passive.
+Whether the component is classified as passive.
 
 Two components with the same [category](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#category) can have different results.
 The classification is separate from the electrical type of each pin. An active
@@ -732,26 +725,29 @@ Test `passive.value`, not `passive` itself: the latter is a heuristic object.
 
 **Type:** `tuple[`[`DesignComponentParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponentParameter.md)`, ...]`
 
-Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`.
+Named properties of the component, such as `Voltage` and `Tolerance`.
 
-Names are matched without regard to case. The first non-empty value wins, with
-component parameters checked before part parameters. A parameter can still be
-present without a usable value.
+A multi-part component is split into several parts on the schematic. This list merges
+the parameters of the component and all its parts.
+
+Names are matched ignoring case. If a name appears more than once, the first value
+that is not blank is used. Component parameters are checked before part parameters. A
+parameter can still have no value.
 
 ### pins
 
 **Type:** `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]`
 
-Pins from all parts of the component, including their connections to schematic nets.
+Pins of the component, including the pins of every part of a multi-part component.
 
-Use `pin.net` to follow a connection. It can be `None` if the net cannot be
-resolved. Use [pins_definitions](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins_definitions) for a compact summary instead.
+Use `pin.net` to get the net a pin connects to. It is `None` if the SDK can't find the net.
+Use [pins_definitions](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins_definitions) for a compact summary instead.
 
 ### document
 
 **Type:** [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md)
 
-The schematic sheet containing this placement.
+The schematic sheet that contains the component.
 
 Use `component.document.file_name` to identify the sheet in a report. When the
 sheet is in `project.schematics`, both references point to the same object.
@@ -762,14 +758,14 @@ sheet is in `project.schematics`, both references point to the same object.
 
 Name of the PCB footprint associated with the component, such as `RES_0603`.
 
-Naming conventions vary between libraries. A footprint name need not be a
+Naming conventions vary between libraries. The name might not be a
 standard package code.
 
 ### hierarchy_path
 
 **Type:** `str | None`
 
-Location of the placement within the schematic hierarchy, such as `Controller > Power`.
+Location of the component in the schematic hierarchy, such as `Controller > Power`.
 
 Use the path to distinguish repeated instances of the same schematic sheet.
 The [document](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#document) identifies the sheet itself.
@@ -778,49 +774,49 @@ The [document](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCo
 
 **Type:** `str | None`
 
-Identifies the source library item across revisions.
+ID of the library item the component came from, the same for all its revisions.
 
-Use this ID to find placements of the same library item. To distinguish versions
-of that item, compare [library_component_revision_id](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_revision_id).
-The item ID can be `None` when unavailable.
+Use this ID to find components that use the same library item. To distinguish
+versions of that item, compare
+[library_component_revision_id](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#library_component_revision_id). The item ID can be
+`None` when unavailable.
 
 ### library_component_revision_id
 
 **Type:** `str | None`
 
-Identifies the specific revision of the library item used by this placement.
+ID of the library item revision used by this component.
 
-Two placements can share a library item ID but use different revisions.
-Check for `None` before comparing revision IDs.
+Two components can share a library item ID but use different revisions. Check for
+`None` before comparing revision IDs.
 
 ### mpn
 
 **Type:** `str | None`
 
-Manufacturer part number resolved from component parameters or the part catalog.
+Manufacturer part number taken from component parameters or the part catalog.
 
-The returned text can contain a placeholder or multiple identifiers. A comma
+The returned text can contain a placeholder or multiple part numbers. A comma
 can also be part of a single part number, so splitting on commas is unreliable.
-`None` means no part number was resolved.
+`None` means no part number was found.
 
 ### pins_definitions
 
 **Type:** `tuple[str, ...] | None`
 
-Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`.
+Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`.
 
-These examples combine a pin identifier with its direction. Use [pins](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins)
-to read individual properties or follow electrical connections rather than
-parsing the strings.
+These examples combine a pin number with its direction. Do not parse the strings. Use
+[pins](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#pins) to read individual properties or find connected nets.
 
 ### value
 
 **Type:** `str | None`
 
-Text resolved from component parameters, such as `10k`, `100nF` or a part identifier.
+Text taken from component parameters, such as `10k`, `100nF` or a part identifier.
 
-The value is not necessarily numeric. Even zero resistance can be written as
-`0` or `0R`. Check for `None` before interpreting the text.
+The value is not necessarily a number. The same value can be written in different
+ways, such as `0` and `0R`. Check for `None` before interpreting the text.
 
 ---
 
@@ -828,7 +824,7 @@ The value is not necessarily numeric. Even zero resistance can be written as
 
 # DesignComponentParameter
 
-Represents a parameter associated with a component.
+A named property of a component, such as `Voltage` = `16V`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -844,8 +840,8 @@ Represents a parameter associated with a component.
 Key used to look up a component property, such as `Voltage` or `Tolerance`.
 
 The SDK [merges component and part parameters](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#parameters)
-without regard to case. Different names, such as `Voltage` and `Voltage Rating`,
-are still separate keys.
+ignoring case. Different names, such as `Voltage` and `Voltage Rating`, are still
+separate keys.
 
 ### value
 
@@ -853,8 +849,8 @@ are still separate keys.
 
 Text stored for the property, including any units or symbols such as `16V` or `5%`.
 
-A named parameter can have a missing or blank value. Use `(parameter.value or "").strip()`
-when a check requires nonblank text.
+A named parameter can have a missing or blank value. Use `(parameter.value or
+"").strip()` when a check requires a value that is not blank.
 
 ---
 
@@ -862,25 +858,25 @@ when a check requires nonblank text.
 
 # DesignSchematicPin
 
-Represents a pin on a component or part.
+A pin of a component, with its electrical type and the net it connects to.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`pin_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#pin_id) | `str` | Identifier for the pin in the design data, distinct from its label and package number. |
-| [`number`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#number) | `str \| None` | Package pin identifier, which can contain letters as well as digits. |
+| [`pin_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#pin_id) | `str` | ID of the pin in the design data, not its name or number. |
+| [`number`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#number) | `str \| None` | Package pin number, which can contain letters as well as digits. |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#name) | `str \| None` | Schematic label describing the pin's role, such as `VIN`, `RESET` or `GND`. |
-| [`full_name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#full_name) | `str \| None` | Qualified pin label that typically combines the component designator and pin number. |
+| [`full_name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#full_name) | `str \| None` | Pin label, usually the component designator and pin number, such as `U2-3`. |
 | [`description`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#description) | `str \| None` | Additional text explaining the pin's purpose, such as `Active-low reset input`. |
 | [`electrical_type`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#electrical_type) | `str \| None` | Electrical classification assigned to the pin in the schematic, such as `eElectricInput`. |
-| [`component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` \| None` | Placement that owns this pin, or `None` if the SDK cannot resolve the owner. |
-| [`net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | Electrical connection shared with other pins, or `None` if no net can be resolved. |
-| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#parameters) | `tuple[`[`DesignPinParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignPinParameter.md)`, ...]` | Named properties attached to this pin rather than to the component as a whole. |
-| [`designator`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#designator) | `str \| None` | The owning component's physical reference, falling back to its logical reference. |
+| [`component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` \| None` | Component that owns this pin, or `None` if the SDK can't find it. |
+| [`net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | The net the pin connects to, or `None` if the SDK can't find it. |
+| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#parameters) | `tuple[`[`DesignPinParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignPinParameter.md)`, ...]` | Named properties of this pin, not of the whole component. |
+| [`designator`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#designator) | `str \| None` | Designator of the component that owns the pin, such as `U2`. |
 | [`direction`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#direction) | `str \| None` | Short label derived from the pin's electrical type, such as `In`, `Out` or `BiDir`. |
 | [`document`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#document) | [`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md) | Schematic sheet on which the pin appears. |
 | [`functions`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#functions) | `tuple[str, ...] \| None` | Named functions defined for this pin, which can have more than one role. |
 | [`is_no_connect`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#is_no_connect) | `bool \| None` | Indicates whether the designer explicitly marked the pin as intentionally unconnected. |
-| [`propagation_delay`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay recorded for this pin, not the total delay along a connected net. |
+| [`propagation_delay`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay of this pin in seconds, not the total delay along the connected net. |
 
 ## Fields
 
@@ -888,7 +884,7 @@ Represents a pin on a component or part.
 
 **Type:** `str`
 
-Identifier for the pin in the design data, distinct from its label and package number.
+ID of the pin in the design data, not its name or number.
 
 When [reporting a violation](https://docs.developer.altium.com/a365-erc-sdk/reference/ValidationResult.md#add_violation), pass the pin
 object itself, not this ID.
@@ -897,9 +893,9 @@ object itself, not this ID.
 
 **Type:** `str | None`
 
-Package pin identifier, which can contain letters as well as digits.
+Package pin number, which can contain letters as well as digits.
 
-Examples include `14`, `A1` and `K`. Compare it as text rather than converting it to an integer.
+Examples include `14`, `A1` and `K`. Compare it as text. Do not convert it to an integer.
 
 ### name
 
@@ -908,16 +904,16 @@ Examples include `14`, `A1` and `K`. Compare it as text rather than converting i
 Schematic label describing the pin's role, such as `VIN`, `RESET` or `GND`.
 
 Several pins on one component can share a name. Use [number](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#number) to
-distinguish separate package connections.
+tell them apart.
 
 ### full_name
 
 **Type:** `str | None`
 
-Qualified pin label that typically combines the component designator and pin number.
+Pin label, usually the component designator and pin number, such as `U2-3`.
 
-For example, pin `3` of `U2` may have the name `VIN` and the full name `U2-3`.
-Read [designator](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#designator) and [number](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#number) directly rather than parsing this label.
+The [name](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#name) of the same pin might be `VIN`. Do not parse this label. Read
+[designator](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#designator) and [number](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#number) instead.
 
 ### description
 
@@ -925,8 +921,8 @@ Read [designator](https://docs.developer.altium.com/a365-erc-sdk/reference/Desig
 
 Additional text explaining the pin's purpose, such as `Active-low reset input`.
 
-This text can be blank or `None`. For electrical checks, use the structured
-[electrical_type](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#electrical_type) rather than matching words in the description.
+This text can be blank or `None`. For electrical checks, use
+[electrical_type](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#electrical_type). Do not match words in the description.
 
 ### electrical_type
 
@@ -935,14 +931,14 @@ This text can be blank or `None`. For electrical checks, use the structured
 Electrical classification assigned to the pin in the schematic, such as `eElectricInput`.
 
 This describes the pin, not whether the owning component is passive. See
-[Understanding pin properties](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#understanding-pin-properties)
+[Understand pin properties](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#understand-pin-properties)
 for examples of the corresponding direction labels.
 
 ### component
 
 **Type:** [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` | None`
 
-Placement that owns this pin, or `None` if the SDK cannot resolve the owner.
+Component that owns this pin, or `None` if the SDK can't find it.
 
 When iterating over `net.pins`, follow `pin.component` to inspect the connected
 component's category or parameters.
@@ -951,28 +947,28 @@ component's category or parameters.
 
 **Type:** [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` | None`
 
-Electrical connection shared with other pins, or `None` if no net can be resolved.
+The net the pin connects to, or `None` if the SDK can't find it.
 
 On a loaded design this is the same object as the corresponding entry in
-`project.schematic_model.nets`. A missing reference alone does not establish
-that the pin was [intentionally left open](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#is_no_connect).
+`project.schematic_model.nets`. `None` does not mean the pin was
+intentionally left open. To check that, use [is_no_connect](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#is_no_connect).
 
 ### parameters
 
 **Type:** `tuple[`[`DesignPinParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignPinParameter.md)`, ...]`
 
-Named properties attached to this pin rather than to the component as a whole.
+Named properties of this pin, not of the whole component.
 
-For example, a library can assign a `Role` parameter to one pin. An empty
+A library can assign a `Role` parameter to one pin. An empty
 tuple means there are no pin parameters to inspect.
 
 ### designator
 
 **Type:** `str | None`
 
-The owning component's physical reference, falling back to its logical reference.
+Designator of the component that owns the pin, such as `U2`.
 
-For a pin labeled `U2-3`, the designator is typically `U2`, not `3`.
+For a pin labeled `U2-3`, the designator is typically `U2`, not `3`. This is the physical designator if there is one, and the logical designator otherwise.
 
 ### direction
 
@@ -980,7 +976,7 @@ For a pin labeled `U2-3`, the designator is typically `U2`, not `3`.
 
 Short label derived from the pin's electrical type, such as `In`, `Out` or `BiDir`.
 
-Labels such as `Pwr` and `Passive` describe electrical roles rather than a
+Labels such as `Pwr` and `Passive` describe electrical roles, not the
 direction of signal flow. A missing label is not equivalent to `Passive`.
 
 ### document
@@ -989,8 +985,8 @@ direction of signal flow. A missing label is not equivalent to `Passive`.
 
 Schematic sheet on which the pin appears.
 
-Use `pin.document.file_name` to identify the sheet even when the owning
-[component](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#component) cannot be resolved.
+Use `pin.document.file_name` to identify the sheet even when the SDK can't find
+the owning [component](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md#component).
 
 ### functions
 
@@ -998,7 +994,7 @@ Use `pin.document.file_name` to identify the sheet even when the owning
 
 Named functions defined for this pin, which can have more than one role.
 
-For example, a programmable pin might list `UART_TX` and `GPIO`. These labels
+A programmable pin might list `UART_TX` and `GPIO`. These labels
 are separate from the pin's electrical type and do not tell you which function
 is active. Use `"GPIO" in (pin.functions or ())` to test for a listed function.
 
@@ -1015,10 +1011,15 @@ the source did not supply this information. Check [net](https://docs.developer.a
 
 **Type:** `float | None`
 
-Signal delay recorded for this pin, not the total delay along a connected net.
+Signal delay of this pin in seconds, not the total delay along the connected net.
 
-Check `pin.propagation_delay is not None` before using it in a calculation.
-A numeric value of `0` passes this check; a missing value does not.
+A delay of 25 ps is `2.5e-11`. If no delay is set in the schematic, the
+value is usually `0`. It can also be `None`, so check it before using it in a calculation:
+
+```python
+if pin.propagation_delay is not None:
+    print(f"{pin.propagation_delay * 1e12:.1f} ps")
+```
 
 ---
 
@@ -1026,7 +1027,7 @@ A numeric value of `0` passes this check; a missing value does not.
 
 # DesignPinParameter
 
-Represents a parameter associated with a pin.
+A named property of a pin, such as `Role` = `Supply`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1057,22 +1058,22 @@ The key can be present even if the text is missing or blank.
 
 # DesignSchematicNet
 
-Represents a net (electrical connection) in the design.
+An electrical connection between pins.
 
-Use `pins` to inspect electrical connections and `rules` for attached design rules.
+Use `pins` to see what the net connects and `rules` to see its design rules.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`net_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#net_id) | `str` | Identifier assigned to the base-design net for this generation of design data. |
+| [`net_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#net_id) | `str` | ID of the net. |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#name) | `str \| None` | Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`. |
-| [`pins`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]` | Pins connected through this net, including pins on different components. |
-| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the connection as a whole, such as a target impedance. |
+| [`pins`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]` | Pins connected to this net, including pins on different components. |
+| [`parameters`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the net as a whole, such as a target impedance. |
 | [`rules`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#rules) | `tuple[`[`DesignNetRule`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRule.md)`, ...]` | Design rules attached to the net, with the settings for each rule. |
 | [`diff_pair`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair) | [`DesignDifferentialPair`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md)` \| None` | Differential pair containing this net, or `None` if no pair is available. |
-| [`diff_pair_classes`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Class names the semantic library resolved for the differential pair. |
-| [`is_power`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | Inferred membership in the power distribution network, including supply rails and ground. |
+| [`diff_pair_classes`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Names of the classes the differential pair belongs to. |
+| [`is_power`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md) | Whether Altium 365 classified the net as power. |
 | [`net_classes`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#net_classes) | `tuple[str, ...] \| None` | Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`. |
-| [`scope`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the connection applies within the schematic hierarchy. |
+| [`scope`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the net applies within the schematic hierarchy. |
 
 ## Fields
 
@@ -1080,10 +1081,9 @@ Use `pins` to inspect electrical connections and `rules` for attached design rul
 
 **Type:** `str`
 
-Identifier assigned to the base-design net for this generation of design data.
+ID of the net. It can change when the design data is regenerated.
 
-Use it to compare references within a snapshot. Do not assume it stays the same
-after the design data is regenerated.
+Use it to compare nets in the same loaded design.
 
 ### name
 
@@ -1091,23 +1091,23 @@ after the design data is regenerated.
 
 Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`.
 
-A name can be `None`. To inspect how the service classified the net, use
+A name can be `None`. To see how Altium 365 classified the net, use
 [is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power) instead of relying on a naming convention.
 
 ### pins
 
 **Type:** `tuple[`[`DesignSchematicPin`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicPin.md)`, ...]`
 
-Pins connected through this net, including pins on different components.
+Pins connected to this net, including pins on different components.
 
-Use `len(net.pins)` to count connections, not distinct components. Several
+Use `len(net.pins)` to count pins, not components. Several
 pins on one component can connect to the same net.
 
 ### parameters
 
 **Type:** `tuple[`[`DesignSchematicNetParameter`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNetParameter.md)`, ...]`
 
-Named properties assigned to the connection as a whole, such as a target impedance.
+Named properties assigned to the net as a whole, such as a target impedance.
 
 These are separate from the parameters on each connected pin and from
 the attributes of [rules](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#rules).
@@ -1118,7 +1118,7 @@ the attributes of [rules](https://docs.developer.altium.com/a365-erc-sdk/referen
 
 Design rules attached to the net, with the settings for each rule.
 
-For example, a clearance rule can carry a gap setting. Inspect
+A clearance rule can carry a gap setting. Inspect
 [attributes](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRule.md#attributes) for the configured values, not for
 violations found by a check.
 
@@ -1128,8 +1128,7 @@ violations found by a check.
 
 Differential pair containing this net, or `None` if no pair is available.
 
-The result is an object, not a Boolean. Either side can be unresolved, so
-check both references before comparing the nets.
+Either net in the pair can be `None`, so check both before comparing them.
 
 ```python
 pair = net.diff_pair
@@ -1142,7 +1141,7 @@ if pair is not None:
 
 **Type:** `tuple[str, ...] | None`
 
-Class names the semantic library resolved for the differential pair.
+Names of the classes the differential pair belongs to.
 
 Use [diff_pair](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#diff_pair) to find the two nets themselves. An empty tuple
 lists no classes; `None` means class information is unavailable.
@@ -1151,13 +1150,13 @@ lists no classes; `None` means class information is unavailable.
 
 **Type:** [`DesignBooleanHeuristic`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md)
 
-Inferred membership in the power distribution network, including supply rails and ground.
+Whether Altium 365 classified the net as power. Supply rails and ground both count.
 
-For example, both `+5V` and `GND` can have a value of `True`. A `False` result
+Both `+5V` and `GND` can have a value of `True`. A `False` result
 with `UNKNOWN` confidence is weak evidence for treating the net as a signal net.
 `None` means no classification was returned.
 
-See [Working with inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#working-with-inferred-values)
+See [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values)
 for a check that uses both the value and its confidence.
 
 ### net_classes
@@ -1166,8 +1165,8 @@ for a check that uses both the value and its confidence.
 
 Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`.
 
-Class membership is separate from [is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power). To check a naming
-convention for one class, test membership rather than comparing the entire tuple.
+Class membership is separate from [is_power](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md#is_power). To check whether a net
+belongs to a class, use `in`.
 
 ```python
 if "POWER" in (net.net_classes or ()):
@@ -1178,7 +1177,7 @@ if "POWER" in (net.net_classes or ()):
 
 **Type:** `str | None`
 
-Where the connection applies within the schematic hierarchy.
+Where the net applies within the schematic hierarchy.
 
 | Example | Meaning |
 | --- | --- |
@@ -1194,7 +1193,7 @@ Where the connection applies within the schematic hierarchy.
 
 # DesignSchematicNetParameter
 
-Represents a parameter associated with a net.
+A named property of a net, such as `Impedance` = `50 Ohm`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1226,12 +1225,12 @@ text before interpreting units.
 
 # DesignDifferentialPair
 
-Represents a differential pair and its associated positive and negative nets.
+The positive and negative nets that carry a differential signal.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`negative_net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md#negative_net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | Connection assigned to the negative side of the pair, for example `USB_D-`. |
-| [`positive_net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md#positive_net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | Connection assigned to the positive side of the pair, for example `USB_D+`. |
+| [`negative_net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md#negative_net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | The negative net of the pair, such as `USB_D-`. |
+| [`positive_net`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignDifferentialPair.md#positive_net) | [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` \| None` | The positive net of the pair, such as `USB_D+`. |
 
 ## Fields
 
@@ -1239,7 +1238,7 @@ Represents a differential pair and its associated positive and negative nets.
 
 **Type:** [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` | None`
 
-Connection assigned to the negative side of the pair, for example `USB_D-`.
+The negative net of the pair, such as `USB_D-`.
 
 Follow `negative_net.pins` to inspect its endpoints. The reference can be `None`
 even when the positive side is available.
@@ -1248,9 +1247,9 @@ even when the positive side is available.
 
 **Type:** [`DesignSchematicNet`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicNet.md)` | None`
 
-Connection assigned to the positive side of the pair, for example `USB_D+`.
+The positive net of the pair, such as `USB_D+`.
 
-Use the pair's references rather than guessing polarity from name suffixes.
+Use this field to get the polarity. Do not guess it from the net name.
 Check for `None` before reading the net's properties.
 
 ---
@@ -1259,7 +1258,7 @@ Check for `None` before reading the net's properties.
 
 # DesignNetRule
 
-Represents a rule associated with a net.
+A design rule attached to a net, such as `Clearance`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1274,7 +1273,7 @@ Represents a rule associated with a net.
 
 Named settings that describe how the rule is configured.
 
-For example, a clearance rule might have an attribute named `gap` with the
+A clearance rule might have an attribute named `gap` with the
 value `6mil`. An empty tuple means no settings were supplied.
 
 ### name
@@ -1291,12 +1290,12 @@ Use it to select a rule before interpreting its settings.
 
 # DesignNetRuleAttribute
 
-Represents an attribute associated with a rule.
+One setting of a net rule, such as `gap` = `6mil`.
 
 | Field | Type | Description |
 | --- | --- | --- |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#name) | `str` | Key identifying a setting within a rule, such as `gap` for a clearance rule. |
-| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#value) | `str \| None` | Configured setting as text, including any units, for example `6mil`. |
+| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#value) | `str \| None` | Configured setting as text, including any units, such as `6mil`. |
 
 ## Fields
 
@@ -1306,16 +1305,16 @@ Represents an attribute associated with a rule.
 
 Key identifying a setting within a rule, such as `gap` for a clearance rule.
 
-Interpret the key in the context of the owning rule rather than as a net parameter.
+The meaning of the name depends on the rule.
 
 ### value
 
 **Type:** `str | None`
 
-Configured setting as text, including any units, for example `6mil`.
+Configured setting as text, including any units, such as `6mil`.
 
 The value can be `None`. When comparing distances, convert both values to the
-same unit rather than comparing the strings.
+same unit. Do not compare the strings.
 
 ---
 
@@ -1323,13 +1322,13 @@ same unit rather than comparing the strings.
 
 # DesignVariant
 
-Represents a project variant in the design.
+An assembly variant of the project, such as `Prototype` or `Production`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`variant_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variant_id) | `str` | Identifier used to load a particular assembly variant without matching its name. |
-| [`variant_name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variant_name) | `str` | Human-readable assembly option, such as `Prototype` or `Production`. |
-| [`variations`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variations) | `tuple[`[`DesignVariation`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md)`, ...]` | Placement-level changes for this assembly relative to the base design. |
+| [`variant_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variant_id) | `str` | ID of the variant. |
+| [`variant_name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variant_name) | `str` | Name of the variant, such as `Prototype` or `Production`. |
+| [`variations`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariant.md#variations) | `tuple[`[`DesignVariation`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md)`, ...]` | Differences between this variant and the base design, one for each changed component. |
 
 ## Fields
 
@@ -1337,7 +1336,7 @@ Represents a project variant in the design.
 
 **Type:** `str`
 
-Identifier used to load a particular assembly variant without matching its name.
+ID of the variant. Use it to load the variant without relying on its name.
 
 Pass it as a keyword argument: `load_design_data(context, input_parameters, variant_id=variant.variant_id)`.
 
@@ -1345,20 +1344,20 @@ Pass it as a keyword argument: `load_design_data(context, input_parameters, vari
 
 **Type:** `str`
 
-Human-readable assembly option, such as `Prototype` or `Production`.
+Name of the variant, such as `Prototype` or `Production`.
 
 Pass `variant_name="Production"` to [load_design_data](https://docs.developer.altium.com/a365-erc-sdk/reference/load_design_data.md) to
-inspect that assembly. Omit both selectors to inspect the base design.
+inspect that assembly. Omit it to inspect the base design.
 
 ### variations
 
 **Type:** `tuple[`[`DesignVariation`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md)`, ...]`
 
-Placement-level changes for this assembly relative to the base design.
+Differences between this variant and the base design, one for each changed component.
 
-Inspect [kind](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#kind) to distinguish omitted components
-from replacements. For the full set of placements, load this variant's
-schematic model rather than iterating only over its variations.
+Inspect [kind](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#kind) to distinguish omitted components from
+replacements. To get all components of the variant, load the variant and use its
+schematic model.
 
 ---
 
@@ -1366,13 +1365,13 @@ schematic model rather than iterating only over its variations.
 
 # DesignVariation
 
-Represents a variation applied to a component within a project variant.
+One difference between a variant and the base design, such as a component that is not fitted.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` \| None` | Part fitted in this assembly, including any substitute, or `None` for an omitted part. |
-| [`kind`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#kind) | `str` | How the assembly variant changes a placement relative to the base design. |
-| [`no_variant_component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md) | Original placement before the assembly variant is applied. |
+| [`component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` \| None` | Component fitted in this assembly, including any substitute, or `None` if it is omitted. |
+| [`kind`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#kind) | `str` | How the variant changes the component compared with the base design. |
+| [`no_variant_component`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md) | Original component before the variant is applied. |
 
 ## Fields
 
@@ -1380,7 +1379,7 @@ Represents a variation applied to a component within a project variant.
 
 **Type:** [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)` | None`
 
-Part fitted in this assembly, including any substitute, or `None` for an omitted part.
+Component fitted in this assembly, including any substitute, or `None` if it is omitted.
 
 The fitted and base objects can have the same ID and hierarchy path but
 different values. Read each object's properties separately.
@@ -1399,24 +1398,24 @@ for change in variant.variations:
 
 **Type:** `str`
 
-How the assembly variant changes a placement relative to the base design.
+How the variant changes the component compared with the base design.
 
 | Known value | Effect |
 | --- | --- |
 | `NONE` | No variation is applied. |
 | `NOT_FITTED` | The assembly omits the component. |
-| `ALTERNATE` | A different part replaces the original. |
+| `ALTERNATE` | A different component replaces the original. |
 
-`"NONE"` is a string, not Python's `None`. Allow for new values rather than
-treating every unrecognized value as an alternate part.
+`"NONE"` is a string, not Python's `None`. Allow for new values. Do not treat
+an unrecognized value as `ALTERNATE`.
 
 ### no_variant_component
 
 **Type:** [`DesignComponent`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md)
 
-Original placement before the assembly variant is applied.
+Original component before the variant is applied.
 
-Use this object's designator to identify an omitted part, even when
+Use this object's designator to identify an omitted component, even when
 [component](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignVariation.md#component) is `None`.
 
 ---
@@ -1425,13 +1424,13 @@ Use this object's designator to identify an omitted part, even when
 
 # DesignSchematicDocument
 
-Represents a schematic document in the design.
+A schematic sheet in the project.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`document_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md#document_id) | `str` | Identifier used to match a schematic sheet to its references in the design. |
+| [`document_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md#document_id) | `str` | ID of the schematic sheet. |
 | [`file_name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md#file_name) | `str` | Schematic file name, such as `Power.SchDoc`, suitable for display in a report. |
-| [`parent_documents`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md#parent_documents) | `tuple[`[`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md)`, ...]` | Sheets that reference this sheet in the logical hierarchy, in source order. |
+| [`parent_documents`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md#parent_documents) | `tuple[`[`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md)`, ...]` | The sheets that reference this sheet. |
 
 ## Fields
 
@@ -1439,9 +1438,9 @@ Represents a schematic document in the design.
 
 **Type:** `str`
 
-Identifier used to match a schematic sheet to its references in the design.
+ID of the schematic sheet.
 
-For example, compare `pin.document.document_id` with a sheet's ID to find pins
+Compare `pin.document.document_id` with a sheet's ID to find pins
 on that sheet without relying on the file name.
 
 ### file_name
@@ -1450,18 +1449,18 @@ on that sheet without relying on the file name.
 
 Schematic file name, such as `Power.SchDoc`, suitable for display in a report.
 
-To distinguish placements on repeated instances of a sheet, also inspect the
+To distinguish components on repeated instances of a sheet, also inspect the
 component's [hierarchy_path](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignComponent.md#hierarchy_path).
 
 ### parent_documents
 
 **Type:** `tuple[`[`DesignSchematicDocument`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignSchematicDocument.md)`, ...]`
 
-Sheets that reference this sheet in the logical hierarchy, in source order.
+The sheets that reference this sheet.
 
 For example, if `Main.SchDoc` references `Power.SchDoc`, the parent list for
-`Power.SchDoc` includes `Main.SchDoc`. Unresolved references are omitted, so an
-empty tuple means no parent was resolved, not necessarily that the sheet is a root.
+`Power.SchDoc` includes `Main.SchDoc`. Sheets that the SDK can't find are omitted, so an
+empty tuple does not always mean that the sheet is a root.
 
 ---
 
@@ -1469,7 +1468,7 @@ empty tuple means no parent was resolved, not necessarily that the sheet is a ro
 
 # DesignConfiguration
 
-Represents the configuration settings for a design.
+The custom checks configured for a design.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1484,7 +1483,7 @@ Represents the configuration settings for a design.
 Custom electrical checks configured for the design and their reporting levels.
 
 Use each entry's [error_report_level](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#error_report_level)
-to see how a finding would be reported. An empty tuple means no entries are
+to see how a violation would be reported. An empty tuple means no entries are
 listed; it does not mean the design passed validation.
 
 ---
@@ -1493,11 +1492,11 @@ listed; it does not mean the design passed validation.
 
 # DesignCustomCheckConfigurationItem
 
-Represents a custom check configuration item in the design.
+A custom check and how its violations are reported.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`custom_check_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | Identifier for matching a configuration entry to a specific custom check. |
+| [`custom_check_id`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | ID of the custom check. |
 | [`error_report_level`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#error_report_level) | `str` | Controls whether a violation is reported and which severity it receives. |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#name) | `str` | Display label chosen for the check, such as `Missing voltage rating`. |
 
@@ -1507,7 +1506,7 @@ Represents a custom check configuration item in the design.
 
 **Type:** `str`
 
-Identifier for matching a configuration entry to a specific custom check.
+ID of the custom check.
 
 Use the ID for comparisons and [name](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignCustomCheckConfigurationItem.md#name) for display.
 
@@ -1540,15 +1539,13 @@ This names the check itself, not the reason reported for an individual violation
 
 # DesignStringHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A text classification inferred by the service, such as a component category or group.
+A label that Altium 365 inferred, such as a component category, and its confidence.
 
 Also importable as `StringHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#confidence) | `str` | How much confidence the service assigns to the label, not a guarantee that the label is correct. |
+| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#confidence) | `str` | How confident Altium 365 is in the label. |
 | [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignStringHeuristic.md#value) | `str \| None` | Inferred label, such as `LED` for a component category or `Diode` for its group. |
 
 ## Fields
@@ -1557,11 +1554,11 @@ Also importable as `StringHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the label, not a guarantee that the label is correct.
+How confident Altium 365 is in the label. Even a `HIGH` confidence label can be wrong.
 
-Known labels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new labels.
-See [Working with inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#working-with-inferred-values)
-for how to use confidence in a check.
+Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new levels. See
+[Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values) for how to use confidence
+in a check.
 
 ### value
 
@@ -1569,9 +1566,8 @@ for how to use confidence in a check.
 
 Inferred label, such as `LED` for a component category or `Diode` for its group.
 
-`None` means no label was returned. The service can also return the literal
-string `"Unknown"`, so checking only for non-empty text does not establish
-that the classification is useful.
+`None` means no label was returned. Altium 365 can also return the string
+`"Unknown"`, so check for both.
 
 ---
 
@@ -1579,15 +1575,13 @@ that the classification is useful.
 
 # DesignBooleanHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A Boolean inferred by the service, such as whether a net carries power.
+A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence.
 
 Also importable as `BooleanHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#confidence) | `str` | How much confidence the service assigns to the answer, independently of whether it is positive or negative. |
+| [`confidence`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#confidence) | `str` | How confident Altium 365 is in the answer, whether it is `True` or `False`. |
 | [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred answer to a yes-or-no question, or `None` if no answer is available. |
 
 ## Fields
@@ -1596,11 +1590,11 @@ Also importable as `BooleanHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the answer, independently of whether it is positive or negative.
+How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.
-See [Working with inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#working-with-inferred-values).
+See [Use inferred values](https://docs.developer.altium.com/a365-erc-sdk/altium_api.md#use-inferred-values).
 
 ### value
 
@@ -1617,7 +1611,7 @@ to select only negative answers. `not result.value` would also match `None`.
 
 # ValidationResult
 
-Collects the violations a check finds and converts them to the runner response. Create one per run and return it from `onExecute`. See [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md).
+Collects the violations a check finds. Create one per run and return it from `onExecute`. See [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md).
 
 ```python
 ValidationResult()
@@ -1634,7 +1628,7 @@ add_violation(
 ) -> None
 ```
 
-Attaches a human-readable reason to a component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
+Adds a violation with a message and the affected component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
 
 | Parameter | Type |
 | --- | --- |
@@ -1647,4 +1641,4 @@ Attaches a human-readable reason to a component, net, pin or variant. Pass the o
 to_result() -> dict[str, str]
 ```
 
-Groups the violations by document and reason. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. The runner calls this method when `onExecute` returns a `ValidationResult`.
+Groups the violations by document and message. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. Altium 365 calls this method when `onExecute` returns a `ValidationResult`.

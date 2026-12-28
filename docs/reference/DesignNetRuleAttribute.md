@@ -1,11 +1,11 @@
 # DesignNetRuleAttribute
 
-Represents an attribute associated with a rule.
+One setting of a net rule, such as `gap` = `6mil`.
 
 | Field | Type | Description |
 | --- | --- | --- |
 | [`name`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#name) | `str` | Key identifying a setting within a rule, such as `gap` for a clearance rule. |
-| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#value) | `str \| None` | Configured setting as text, including any units, for example `6mil`. |
+| [`value`](https://docs.developer.altium.com/a365-erc-sdk/reference/DesignNetRuleAttribute.md#value) | `str \| None` | Configured setting as text, including any units, such as `6mil`. |
 
 ## Fields
 
@@ -15,13 +15,13 @@ Represents an attribute associated with a rule.
 
 Key identifying a setting within a rule, such as `gap` for a clearance rule.
 
-Interpret the key in the context of the owning rule rather than as a net parameter.
+The meaning of the name depends on the rule.
 
 ### value
 
 **Type:** `str | None`
 
-Configured setting as text, including any units, for example `6mil`.
+Configured setting as text, including any units, such as `6mil`.
 
 The value can be `None`. When comparing distances, convert both values to the
-same unit rather than comparing the strings.
+same unit. Do not compare the strings.

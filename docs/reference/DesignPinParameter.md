@@ -1,6 +1,6 @@
 # DesignPinParameter
 
-Represents a parameter associated with a pin.
+A named property of a pin, such as `Role` = `Supply`.
 
 | Field | Type | Description |
 | --- | --- | --- |

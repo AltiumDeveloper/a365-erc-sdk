@@ -1,6 +1,6 @@
 # DesignSchematicNetParameter
 
-Represents a parameter associated with a net.
+A named property of a net, such as `Impedance` = `50 Ohm`.
 
 | Field | Type | Description |
 | --- | --- | --- |

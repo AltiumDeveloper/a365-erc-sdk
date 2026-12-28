@@ -1,6 +1,6 @@
 # ValidationResult
 
-Collects the violations a check finds and converts them to the runner response. Create one per run and return it from `onExecute`. See [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md).
+Collects the violations a check finds. Create one per run and return it from `onExecute`. See [Custom Validation](https://docs.developer.altium.com/a365-erc-sdk/checks.md).
 
 ```python
 ValidationResult()
@@ -17,7 +17,7 @@ add_violation(
 ) -> None
 ```
 
-Attaches a human-readable reason to a component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
+Adds a violation with a message and the affected component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
 
 | Parameter | Type |
 | --- | --- |
@@ -30,4 +30,4 @@ Attaches a human-readable reason to a component, net, pin or variant. Pass the o
 to_result() -> dict[str, str]
 ```
 
-Groups the violations by document and reason. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. The runner calls this method when `onExecute` returns a `ValidationResult`.
+Groups the violations by document and message. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. Altium 365 calls this method when `onExecute` returns a `ValidationResult`.
