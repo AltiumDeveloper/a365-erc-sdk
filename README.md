@@ -20,10 +20,12 @@ from altium_api.v1 import ValidationResult, load_design_data
 
 def onExecute(context, input_parameters):
     project = load_design_data(context, input_parameters)
+    model = project.schematic_model
+    if model is None:
+        raise RuntimeError("No schematic model is available for this project")
+
     result = ValidationResult()
-    if project.schematic_model is None:
-        return result
-    for component in project.schematic_model.components:
+    for component in model.components:
         if not (component.designator or "").strip():
             result.add_violation("Component has no designator", component)
     return result
